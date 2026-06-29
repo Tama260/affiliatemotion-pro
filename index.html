@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AffiliateMotion Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0C0C0F;--bg2:#111115;--bg3:#17171C;
+  --sur:#1E1E25;--sur2:#26262F;
+  --br:rgba(255,255,255,0.07);--br2:rgba(255,255,255,0.12);
+  --tx:#F0F0F5;--mt:#8888A0;--mt2:#5A5A72;
+  --r:#FF4D1A;--r2:#FF7A4D;--rg:rgba(255,77,26,0.12);
+  --b:#4D9EFF;--bg_b:rgba(77,158,255,0.1);
+  --p:#A855F7;--bg_p:rgba(168,85,247,0.1);
+  --y:#F0A500;--bg_y:rgba(240,165,0,0.1);
+  --g:#00E5A0;--bg_g:rgba(0,229,160,0.1);
+  --t:#14B8A6;--bg_t:rgba(20,184,166,0.12);
+  --pk:#EC4899;--bg_pk:rgba(236,72,153,0.12);
+  --rd:12px;--rsm:8px;
+  --syne:'Syne',sans-serif;--dm:'DM Sans',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+:root[data-theme="light"]{
+  --bg:#F5F5F8;--bg2:#FFFFFF;--bg3:#EDEDF2;
+  --sur:#FFFFFF;--sur2:#E4E4EA;
+  --br:rgba(0,0,0,0.08);--br2:rgba(0,0,0,0.14);
+  --tx:#15151C;--mt:#5C5C70;--mt2:#8888A0;
+  --rg:rgba(255,77,26,0.08);--bg_b:rgba(77,158,255,0.08);--bg_p:rgba(168,85,247,0.08);
+  --bg_y:rgba(240,165,0,0.08);--bg_g:rgba(0,229,160,0.08);--bg_t:rgba(20,184,166,0.08);--bg_pk:rgba(236,72,153,0.08);
+}
+body,.tab,.sc,.pc,.avc,.keybox,.pcard,.upz,.field input,.field select,.field textarea,.btn,.stcard,.sblk,.ag{transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--sur2);border-radius:2px}
+body{font-family:var(--dm);background:var(--bg);color:var(--tx);min-height:100vh}
+.page{max-width:780px;margin:0 auto;padding:0 20px 80px}
+
+.hdr{padding:26px 0 20px;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:0.5px solid var(--br);margin-bottom:24px;position:relative}
+.hdr::before{content:'';position:absolute;top:0;left:-20px;right:-20px;height:1px;background:linear-gradient(90deg,transparent,var(--r),transparent);opacity:0.4}
+.logo{font-family:var(--syne);font-size:21px;font-weight:800;letter-spacing:-0.5px}
+.logo span{color:var(--r)}
+.logo-sub{font-size:11px;color:var(--mt);margin-top:4px;max-width:280px;line-height:1.5}
+.pwr{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:5px 11px;border-radius:20px;border:0.5px solid var(--br2);color:var(--mt);background:var(--sur);flex-shrink:0}
+.live{width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 5px var(--g);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.tab{border:1.5px solid var(--br);border-radius:var(--rd);padding:12px 9px;cursor:pointer;transition:all .2s;background:var(--bg2)}
+.tab:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.18)}
+.tab.c1.act{border-color:var(--r)}.tab.c2.act{border-color:var(--b)}.tab.c3.act{border-color:var(--p)}.tab.c4.act{border-color:var(--y)}.tab.c5.act{border-color:var(--t)}.tab.c6.act{border-color:var(--pk)}
+.tn{font-size:9px;font-weight:700;font-family:var(--mono);margin-bottom:5px}
+.c1 .tn{color:var(--r)}.c2 .tn{color:var(--b)}.c3 .tn{color:var(--p)}.c4 .tn{color:var(--y)}.c5 .tn{color:var(--t)}.c6 .tn{color:var(--pk)}
+.tico{font-size:17px;margin-bottom:5px;display:block}
+.tname{font-size:10.5px;font-weight:700;color:var(--tx);margin-bottom:2px;font-family:var(--syne)}
+.tdesc{font-size:8.5px;color:var(--mt);line-height:1.35}
+.tbadge{display:inline-block;font-size:8.5px;font-weight:500;padding:2px 6px;border-radius:8px;margin-top:5px;border:0.5px solid}
+.c1 .tbadge{background:var(--rg);color:var(--r2);border-color:rgba(255,77,26,0.2)}
+.c2 .tbadge{background:var(--bg_b);color:var(--b);border-color:rgba(77,158,255,0.2)}
+.c3 .tbadge{background:var(--bg_p);color:var(--p);border-color:rgba(168,85,247,0.2)}
+.c4 .tbadge{background:var(--bg_y);color:var(--y);border-color:rgba(240,165,0,0.2)}
+.c5 .tbadge{background:var(--bg_t);color:var(--t);border-color:rgba(20,184,166,0.25)}
+.c6 .tbadge{background:var(--bg_pk);color:var(--pk);border-color:rgba(236,72,153,0.25)}
+
+.mod{display:none}.mod.show{display:block;animation:fi .2s ease}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.snav{display:flex;align-items:center;margin-bottom:20px;padding:10px 0;border-bottom:0.5px solid var(--br)}
+.si{display:flex;align-items:center;flex:1}
+.snum{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--br2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--mt);background:var(--bg2);flex-shrink:0;transition:all .2s;font-family:var(--syne)}
+.snum.a1{border-color:var(--r);background:var(--r);color:#fff;box-shadow:0 0 10px var(--rg)}
+.snum.a2{border-color:var(--b);background:var(--b);color:#fff}
+.snum.a3{border-color:var(--p);background:var(--p);color:#fff}
+.snum.a4{border-color:var(--y);background:var(--y);color:#fff}
+.snum.a5{border-color:var(--t);background:var(--t);color:#fff}
+.snum.a6{border-color:var(--pk);background:var(--pk);color:#fff}
+.snum.dn{border-color:var(--g);background:var(--bg_g);color:var(--g)}
+.slbl{font-size:11px;font-weight:500;color:var(--mt2);margin-left:7px;transition:color .2s}
+.slbl.on{color:var(--tx)}
+.sline{flex:1;height:1px;background:var(--br);margin:0 7px}
+
+.pnl{display:none}.pnl.show{display:block;animation:fi .2s ease}
+
+.upz{border:1.5px dashed var(--br2);border-radius:var(--rd);padding:28px 20px;text-align:center;cursor:pointer;background:var(--bg2);transition:all .2s;position:relative;margin-bottom:12px}
+.upz:hover{border-color:var(--g);background:var(--bg3)}
+.upz input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:5}
+.upz-ico{font-size:28px;margin-bottom:8px;display:block;pointer-events:none}
+.upz-t{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:3px;pointer-events:none}
+.upz-s{font-size:11px;color:var(--mt);pointer-events:none}
+.upz.dragging{border-color:var(--g);background:var(--bg3)}
+.prev{display:none;position:relative;margin-bottom:12px;border-radius:var(--rd);overflow:hidden;border:0.5px solid var(--br2)}
+.prev img,.prev video{width:100%;max-height:220px;object-fit:contain;background:var(--bg2);display:block}
+.prev-ov{position:absolute;bottom:0;left:0;right:0;padding:8px 12px;background:linear-gradient(transparent,rgba(0,0,0,0.7));display:flex;align-items:center;justify-content:space-between}
+.prev-lbl{font-size:11px;color:rgba(255,255,255,0.8);display:flex;align-items:center;gap:5px}
+.prev-lbl::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--g)}
+.chg{font-size:11px;font-weight:500;padding:3px 9px;border-radius:6px;background:rgba(255,255,255,0.15);color:#fff;border:none;cursor:pointer;font-family:var(--dm)}
+.chg:hover{background:rgba(255,255,255,0.25)}
+
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.field label{font-size:11px;font-weight:600;color:var(--mt);text-transform:uppercase;letter-spacing:0.5px}
+.field input,.field select,.field textarea{font-family:var(--dm);font-size:13px;padding:9px 11px;border-radius:var(--rsm);border:0.5px solid var(--br2);background:var(--sur);color:var(--tx);width:100%;outline:none;transition:border-color .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(0,229,160,0.12)}
+.field select option{background:var(--bg2)}
+.field textarea{resize:none;line-height:1.6}
+.fnote{font-size:10px;color:var(--mt);margin-top:3px}
+.fnote a{color:var(--g);text-decoration:none}
+
+.keybox{background:var(--sur);border:0.5px solid var(--br2);border-radius:var(--rd);padding:13px;margin-bottom:14px;box-shadow:0 2px 14px rgba(0,0,0,0.12)}
+.keybox-title{font-size:11px;font-weight:700;color:var(--mt);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.keybox-title::after{content:'';flex:1;height:0.5px;background:var(--br)}
+
+.scgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.sc{border:1.5px solid var(--br);border-radius:var(--rd);padding:12px;cursor:pointer;transition:all .18s;background:var(--bg2)}
+.sc.on,.sc:hover{border-color:var(--r);background:var(--bg3)}
+.sc.on .scn{color:var(--r2)}
+.sc-top{display:flex;gap:9px;align-items:flex-start;margin-bottom:6px}
+.sc-ico{width:34px;height:34px;border-radius:var(--rsm);background:var(--sur);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.scn{font-size:12px;font-weight:700;color:var(--tx);margin-bottom:2px}
+.scd{font-size:10px;color:var(--mt);line-height:1.4}
+.sct{display:flex;gap:4px;flex-wrap:wrap}
+.sctag{font-size:9px;padding:2px 6px;border-radius:7px;background:var(--sur);color:var(--mt);border:0.5px solid var(--br)}
+
+.avgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.avc{border:1.5px solid var(--br);border-radius:var(--rd);padding:12px 8px;cursor:pointer;transition:all .18s;background:var(--bg2);text-align:center}
+.avc.on,.avc:hover{border-color:var(--p);background:var(--bg3)}
+.avc.on .avn{color:var(--p)}
+.ave{font-size:28px;margin-bottom:5px;display:block}
+.avn{font-size:11px;font-weight:700;color:var(--tx);margin-bottom:2px}
+.avt{font-size:10px;color:var(--mt);margin-bottom:5px}
+
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:16px}
+.pc{border:1.5px solid var(--br);border-radius:var(--rsm);padding:8px 6px;text-align:center;cursor:pointer;transition:all .18s;background:var(--bg2)}
+.pc .pe{font-size:16px;margin-bottom:3px}
+.pc .pn{font-size:10px;font-weight:600;color:var(--tx)}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 16px;border-radius:var(--rsm);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--dm);border:none;transition:all .18s;width:100%}
+.btn:active{transform:scale(0.97)}
+.sc:active,.pc:active,.avc:active,.tab:active{transform:scale(0.97)}
+.b1{background:var(--r);color:#fff;box-shadow:0 3px 14px rgba(255,77,26,0.22)}.b1:hover{opacity:.87;transform:translateY(-1px)}
+.b2{background:var(--b);color:#fff;box-shadow:0 3px 14px rgba(77,158,255,0.2)}.b2:hover{opacity:.87;transform:translateY(-1px)}
+.b3{background:var(--p);color:#fff;box-shadow:0 3px 14px rgba(168,85,247,0.2)}.b3:hover{opacity:.87;transform:translateY(-1px)}
+.b4{background:var(--y);color:#fff;box-shadow:0 3px 14px rgba(240,165,0,0.2)}.b4:hover{opacity:.87;transform:translateY(-1px)}
+.b5{background:var(--t);color:#fff;box-shadow:0 3px 14px rgba(20,184,166,0.22)}.b5:hover{opacity:.87;transform:translateY(-1px)}
+.b6{background:var(--pk);color:#fff;box-shadow:0 3px 14px rgba(236,72,153,0.22)}.b6:hover{opacity:.87;transform:translateY(-1px)}
+.bs{background:var(--sur);color:var(--tx);border:0.5px solid var(--br2)}.bs:hover{border-color:var(--g);color:var(--g)}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+
+.prog-wrap{background:var(--sur);border-radius:var(--rd);padding:20px;margin:16px 0;text-align:center}
+.prog-ring{width:48px;height:48px;border:3px solid var(--br);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
+.prog-ring.c2{border-top-color:var(--b)}.prog-ring.c3{border-top-color:var(--p)}.prog-ring.c4{border-top-color:var(--y)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prog-t{font-size:14px;font-weight:600;color:var(--tx);margin-bottom:4px}
+.prog-s{font-size:12px;color:var(--mt);margin-bottom:14px}
+.prog-bar{background:var(--bg);border-radius:10px;height:6px;overflow:hidden;max-width:280px;margin:0 auto}
+.prog-fill{height:100%;border-radius:10px;transition:width 0.5s ease;background:linear-gradient(90deg,var(--r),var(--r2))}
+.prog-fill.c2{background:linear-gradient(90deg,var(--b),#7AB8FF)}
+.prog-fill.c3{background:linear-gradient(90deg,var(--p),#C084FC)}
+.prog-fill.c4{background:linear-gradient(90deg,var(--y),#FBBF24)}
+.prog-pct{font-size:11px;color:var(--mt);margin-top:6px;font-family:var(--mono)}
+
+.ldwrap{text-align:center;padding:50px 20px}
+.ring{width:42px;height:42px;border:3px solid var(--br);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+.ring.c1{border-top-color:var(--r)}.ring.c4{border-top-color:var(--y)}.ring.c5{border-top-color:var(--t)}.ring.c6{border-top-color:var(--pk)}
+.lt{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:4px}
+.ls{font-size:11px;color:var(--mt)}
+.llist{display:flex;flex-direction:column;gap:6px;max-width:280px;margin:16px auto 0}
+.li{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--mt2);transition:color .25s}
+.li.on{color:var(--tx)}.li.dn{color:var(--g)}
+.ldot{width:7px;height:7px;border-radius:50%;background:var(--br2);flex-shrink:0;transition:all .25s}
+.li.on .ldot{background:var(--r);box-shadow:0 0 5px var(--r)}.li.dn .ldot{background:var(--g)}
+
+.out-wrap{margin-top:16px}
+.out-img-wrap,.out-vid-wrap{border-radius:var(--rd);overflow:hidden;border:0.5px solid var(--br2);margin-bottom:14px;position:relative}
+.out-img-wrap img,.out-vid-wrap video{width:100%;display:block;max-height:400px;object-fit:contain;background:var(--bg2)}
+.out-badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.7);color:var(--g);font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;border:0.5px solid var(--g);backdrop-filter:blur(4px);font-family:var(--mono)}
+.dl-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px;border-radius:var(--rsm);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--dm);border:none;transition:all .18s;background:var(--g);color:var(--bg);text-decoration:none;margin-bottom:8px}
+.dl-btn:hover{opacity:.88;transform:translateY(-1px)}
+
+.rhdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:10px}
+.rtitle{font-family:var(--syne);font-size:16px;font-weight:700;line-height:1.2}
+.rmeta{font-size:11px;color:var(--mt);margin-top:3px;display:flex;align-items:center;gap:5px}
+.rmeta::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--g);box-shadow:0 0 4px var(--g)}
+.rbadge{font-size:11px;font-weight:500;padding:4px 11px;border-radius:20px;white-space:nowrap}
+.rb1{background:var(--rg);border:0.5px solid rgba(255,77,26,0.25);color:var(--r2)}
+.rb2{background:var(--bg_b);border:0.5px solid rgba(77,158,255,0.25);color:var(--b)}
+.rb3{background:var(--bg_p);border:0.5px solid rgba(168,85,247,0.25);color:var(--p)}
+.rb4{background:var(--bg_y);border:0.5px solid rgba(240,165,0,0.25);color:var(--y)}
+.rb5{background:var(--bg_t);border:0.5px solid rgba(20,184,166,0.25);color:var(--t)}
+.rb6{background:var(--bg_pk);border:0.5px solid rgba(236,72,153,0.25);color:var(--pk)}
+
+.sec{margin-bottom:20px}
+.seclbl{font-size:10px;font-weight:700;color:var(--mt);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px;display:flex;align-items:center;gap:9px}
+.seclbl::after{content:'';flex:1;height:0.5px;background:var(--br)}
+
+.aggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin-bottom:4px}
+.ag{background:var(--sur);border-radius:var(--rsm);padding:9px 11px;border:0.5px solid var(--br)}
+.aglbl{font-size:10px;color:var(--mt);margin-bottom:3px;font-family:var(--mono)}
+.agval{font-size:12px;font-weight:500;color:var(--tx);line-height:1.3}
+
+.pcard{background:var(--bg2);border:0.5px solid var(--br2);border-radius:var(--rd);margin-bottom:9px;overflow:hidden}
+.pcard-hd{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:var(--sur);border-bottom:0.5px solid var(--br)}
+.pplat{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--tx)}
+.pbadge{font-size:10px;font-weight:400;color:var(--mt);padding:2px 7px;border-radius:7px;background:var(--bg2);border:0.5px solid var(--br)}
+.pbody{padding:13px;font-family:var(--mono);font-size:11px;line-height:1.8;color:var(--tx)}
+.cpbtn{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:4px 9px;border-radius:6px;background:var(--bg2);border:0.5px solid var(--br2);color:var(--mt);cursor:pointer;font-family:var(--dm);transition:all .15s}
+.cpbtn:hover{border-color:var(--g);color:var(--g)}
+.cpbtn.done{border-color:var(--g);color:var(--g)}
+
+.sblk{border-left:2px solid var(--r);border-radius:0 var(--rsm) var(--rsm) 0;background:var(--sur);padding:10px 13px;margin-bottom:7px}
+.sbtag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;font-family:var(--mono);color:var(--r2)}
+.sbtext{font-size:13px;color:var(--tx);line-height:1.6}
+
+.stcard{display:flex;gap:11px;padding:11px 13px;background:var(--sur);border-radius:var(--rsm);margin-bottom:7px;border:0.5px solid var(--br);align-items:flex-start}
+.stn{width:20px;height:20px;border-radius:50%;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:var(--syne);background:var(--r)}
+.st-t{font-size:12px;font-weight:600;color:var(--tx);margin-bottom:2px}
+.st-d{font-size:11px;color:var(--mt);line-height:1.5}
+.st-tool{font-size:10px;font-weight:500;margin-top:3px;font-family:var(--mono);color:var(--r2)}
+
+.tip{border-radius:var(--rsm);padding:11px 13px;font-size:11px;line-height:1.6;margin-top:9px}
+.tip1{background:rgba(255,77,26,0.05);border:0.5px solid rgba(255,77,26,0.18);color:rgba(255,130,80,0.9)}
+.tip3{background:rgba(168,85,247,0.05);border:0.5px solid rgba(168,85,247,0.18);color:rgba(190,130,255,0.9)}
+.tip strong{color:var(--tx)}
+
+.infobox{background:var(--sur);border:0.5px solid var(--br2);border-radius:var(--rd);padding:12px 14px;margin-bottom:14px}
+.infot{font-size:12px;font-weight:700;color:var(--tx);margin-bottom:7px}
+.ilist{display:flex;flex-direction:column;gap:5px}
+.ii{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--mt);line-height:1.5}
+
+.err-box{background:rgba(255,77,26,0.08);border:0.5px solid rgba(255,77,26,0.3);border-radius:var(--rsm);padding:12px 14px;font-size:12px;color:var(--r2);margin:12px 0;display:none}
+.divider{height:0.5px;background:var(--br);margin:16px 0}
+.sublbl{font-size:12px;font-weight:500;color:var(--mt);margin-bottom:9px}
+.betatag{font-size:9px;color:var(--y);font-weight:700;margin-left:4px}
+
+.footer{text-align:center;padding:18px 0;font-size:11px;color:var(--mt2);border-top:0.5px solid var(--br);margin-top:36px}
+.footer a{color:var(--mt);text-decoration:none}.footer a:hover{color:var(--g)}
+@media (max-width:480px){
+  .avgrid,.tabs,.pgrid{grid-template-columns:repeat(2,1fr)}
+  .page{padding:0 14px 60px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hdr">
+  <div><div class="logo">Affiliate<span>Motion</span> Pro</div><div class="logo-sub">Prompt · Swap · Avatar · Face Swap · Foto · Video</div></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+    <button id="toggleKeysBtn" data-showing="0" onclick="toggleAllKeys()" title="Tampilkan/sembunyikan semua API key" style="background:var(--sur);border:0.5px solid var(--br2);border-radius:20px;height:34px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;font-size:11px;font-weight:600;color:var(--tx);white-space:nowrap">👁 Tampilkan Key</button>
+    <button id="themeBtn" onclick="toggleTheme()" style="background:var(--sur);border:0.5px solid var(--br2);border-radius:20px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:var(--tx)">🌙</button>
+    <div class="pwr"><span class="live"></span> 6 Modul AI</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab c1 act" onclick="switchTab(0)"><div class="tn">M01</div><span class="tico">🎬</span><div class="tname">Prompt Gen</div><div class="tdesc">Foto produk → prompt video</div><span class="tbadge">Gemini·Groq·OR</span></div>
+  <div class="tab c2" onclick="switchTab(1)"><div class="tn">M02</div><span class="tico">🔄</span><div class="tname">Product Swap</div><div class="tdesc">Ganti produk di foto</div><span class="tbadge">FLUX Kontext</span></div>
+  <div class="tab c3" onclick="switchTab(2)"><div class="tn">M03</div><span class="tico">🧑‍🎤</span><div class="tname">AI Avatar</div><div class="tdesc">Avatar bicara review</div><span class="tbadge">D-ID/HeyGen</span></div>
+  <div class="tab c4" onclick="switchTab(3)"><div class="tn">M04</div><span class="tico">🎭</span><div class="tname">Face Swap</div><div class="tdesc">Swap wajah foto</div><span class="tbadge">Gratis</span></div>
+  <div class="tab c5" onclick="switchTab(4)"><div class="tn">M05</div><span class="tico">🖼</span><div class="tname">Generate Foto</div><div class="tdesc">Thumbnail/banner</div><span class="tbadge">Gratis</span></div>
+  <div class="tab c6" onclick="switchTab(5)"><div class="tn">M06</div><span class="tico">🎥</span><div class="tname">Generate Video</div><div class="tdesc">Video sinematik</div><span class="tbadge">Manual Gratis</span></div>
+</div>
+
+<!-- ==================== MODUL 1 ==================== -->
+<div class="mod show" id="m1">
+  <div class="snav">
+    <div class="si"><div class="snum a1" id="m1n1">1</div><span class="slbl on" id="m1l1">Produk</span></div><div class="sline"></div>
+    <div class="si"><div class="snum" id="m1n2">2</div><span class="slbl" id="m1l2">Gaya</span></div><div class="sline"></div>
+    <div class="si"><div class="snum" id="m1n3">3</div><span class="slbl" id="m1l3">API & Platform</span></div><div class="sline"></div>
+    <div class="si"><div class="snum" id="m1n4">4</div><span class="slbl" id="m1l4">Hasil</span></div>
+  </div>
+
+  <div class="pnl show" id="m1p1">
+    <div class="sublbl">Upload foto produk (opsional — hasil lebih akurat)</div>
+    <div class="upz" ondragover="dragOver(event,this)" ondragleave="dragLeave(this)" ondrop="dropFile(event,'m1prod')">
+      <input type="file" accept="image/*" onchange="fileChanged(event,'m1prod')">
+      <span class="upz-ico">📸</span><div class="upz-t">Klik atau drag foto produk di sini</div><div class="upz-s">JPG/PNG dari halaman toko atau foto produk</div>
+    </div>
+    <div class="prev" id="m1prodprev"><img id="m1prodimg" alt="produk"><div class="prev-ov"><span class="prev-lbl">Foto tersimpan</span><button class="chg" onclick="clearFile('m1prod')">🔄 Ganti</button></div></div>
+    <div class="frow">
+      <div class="field"><label>Nama Produk</label><input id="m1name" placeholder="Smart Watch Series X"></div>
+      <div class="field"><label>Harga</label><input id="m1price" placeholder="Rp 890.000"></div>
+    </div>
+    <div class="frow">
+      <div class="field"><label>Platform Affiliate</label><select id="m1shop"><option>Tokopedia</option><option>Shopee</option><option>Lazada</option><option>TikTok Shop</option><option>Blibli</option></select></div>
+      <div class="field"><label>Komisi</label><input id="m1comm" placeholder="8%"></div>
+    </div>
+    <div class="field" style="margin-bottom:14px"><label>Keunggulan Produk</label><textarea id="m1desc" rows="2" placeholder="Tahan air, baterai 7 hari, layar AMOLED..."></textarea></div>
+    <button class="btn b1" onclick="m1Step(2)">Lanjut — Pilih Gaya Video →</button>
+  </div>
+
+  <div class="pnl" id="m1p2">
+    <div class="scgrid">
+      <div class="sc on" data-s="faceless" onclick="pickSC(this,'m1style')"><div class="sc-top"><div class="sc-ico">🤖</div><div><div class="scn">Faceless + Voice AI</div><div class="scd">Produk jadi bintang, narasi AI, tidak perlu tampil kamera</div></div></div><div class="sct"><span class="sctag">No kamera</span><span class="sctag">Hailuo/Kling</span></div></div>
+      <div class="sc" data-s="unboxing" onclick="pickSC(this,'m1style')"><div class="sc-top"><div class="sc-ico">📦</div><div><div class="scn">Unboxing Hands</div><div class="scd">Hanya tangan & produk, autentik, tidak perlu wajah</div></div></div><div class="sct"><span class="sctag">Tangan saja</span></div></div>
+      <div class="sc" data-s="facecam" onclick="pickSC(this,'m1style')"><div class="sc-top"><div class="sc-ico">🎙</div><div><div class="scn">Review Wajah</div><div class="scd">Tampil kamera dada ke atas, review langsung</div></div></div><div class="sct"><span class="sctag">Face cam</span></div></div>
+      <div class="sc" data-s="fullbody" onclick="pickSC(this,'m1style')"><div class="sc-top"><div class="sc-ico">🧍</div><div><div class="scn">Full Body Styling</div><div class="scd">Pakai/styling produk, cocok untuk fashion & gadget</div></div></div><div class="sct"><span class="sctag">Full body</span></div></div>
+    </div>
+    <div class="btn-row"><button class="btn bs" onclick="m1Step(1)">← Kembali</button><button class="btn b1" onclick="m1Step(3)">Lanjut — API & Platform →</button></div>
+  </div>
+
+  <div class="pnl" id="m1p3">
+    <div class="sublbl">Platform target</div>
+    <div class="pgrid" id="m1plats">
+      <div class="pc" data-p="TikTok" onclick="togPC(this)"><div class="pe">🎵</div><div class="pn">TikTok</div></div>
+      <div class="pc" data-p="Instagram Reels" onclick="togPC(this)"><div class="pe">📸</div><div class="pn">Reels</div></div>
+      <div class="pc" data-p="YouTube Shorts" onclick="togPC(this)"><div class="pe">▶️</div><div class="pn">YT Shorts</div></div>
+      <div class="pc" data-p="Shopee Video" onclick="togPC(this)"><div class="pe">🛍</div><div class="pn">Shopee</div></div>
+    </div>
+    <div class="sublbl">Durasi video</div>
+    <div class="dgrid" id="m1durs">
+      <div class="pc" data-d="15 detik" onclick="pickDur(this,'m1durs')"><div class="pe">⚡</div><div class="pn">15 detik</div></div>
+      <div class="pc" data-d="30 detik" onclick="pickDur(this,'m1durs')"><div class="pe">🎯</div><div class="pn">30 detik</div></div>
+      <div class="pc" data-d="60 detik" onclick="pickDur(this,'m1durs')"><div class="pe">🎬</div><div class="pn">60 detik</div></div>
+    </div>
+    <div class="keybox">
+      <div class="keybox-title">🤖 Engine Utama</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px" id="m1agents">
+        <div class="pc" data-ag="gemini" onclick="pickAgent(this,'m1')"><div class="pe">♊</div><div class="pn">Gemini Flash</div><div style="font-size:9px;color:var(--mt)">Vision · 1500/hari</div></div>
+        <div class="pc" data-ag="groq" onclick="pickAgent(this,'m1')"><div class="pe">⚡</div><div class="pn">Groq</div><div style="font-size:9px;color:var(--mt)">Gratis, teks saja</div></div>
+        <div class="pc" data-ag="openrouter" onclick="pickAgent(this,'m1')"><div class="pe">🔀</div><div class="pn">OpenRouter</div><div style="font-size:9px;color:var(--mt)">Satu key, pilih model</div></div>
+      </div>
+      <div id="m1key-gemini"><div class="field"><label>Gemini API Key</label><input type="password" id="m1kg" placeholder="AIza..."><span class="fnote">Dari <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a> — 1500 req/hari gratis</span></div></div>
+      <div id="m1key-openrouter" style="display:none">
+        <div class="field"><label>Model OpenRouter</label><select id="m1ormodel">
+          <option value="google/gemma-3-27b-it:free">Gemma 3 27B — GRATIS (vision)</option>
+          <option value="qwen/qwen2.5-vl-72b-instruct:free">Qwen2.5-VL 72B — GRATIS (vision)</option>
+          <option value="meta-llama/llama-3.2-11b-vision-instruct:free">Llama 3.2 11B Vision — GRATIS (vision)</option>
+          <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B — GRATIS (teks saja)</option>
+          <option value="anthropic/claude-3.5-haiku">Claude 3.5 Haiku (vision, berbayar)</option>
+        </select><span class="fnote">Model gratis di OpenRouter berubah-ubah, kadang dalam hitungan hari. Kalau muncul error "unavailable for free", isi ID model terbaru manual di kolom bawah — cek yang masih gratis di <a href="https://openrouter.ai/models?max_price=0" target="_blank">openrouter.ai/models (filter Free)</a>.</span></div>
+        <div class="field"><label>Atau Model ID Custom (opsional, override dropdown)</label><input type="text" id="m1ormodel_custom" placeholder="contoh: google/gemma-3-27b-it:free"></div>
+        <div class="field"><label>OpenRouter API Key</label><input type="password" id="m1kor" placeholder="sk-or-..."><span class="fnote">Dari <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a></span></div>
+      </div>
+      <div id="m1key-groq" style="display:none">
+      <div class="divider"></div>
+      <div class="field"><label>Groq API Key</label><input type="password" id="m1kgroq" placeholder="gsk_..."><span class="fnote">Dari <a href="https://console.groq.com" target="_blank">console.groq.com</a> — gratis. Dipakai sebagai engine utama, atau untuk percepat "5 Variasi Prompt" kalau ini dipilih</span></div>
+      </div>
+    </div>
+    <div id="m1err" class="err-box"></div>
+    <div class="btn-row"><button class="btn bs" onclick="m1Step(2)">← Kembali</button><button class="btn b1" onclick="genM1()">✦ Generate Prompt</button></div>
+  </div>
+
+  <div class="pnl" id="m1ld">
+    <div class="ldwrap"><div class="ring c1"></div><div class="lt">Menganalisis & generate prompt...</div><div class="ls">Membaca karakteristik visual produk</div>
+      <div class="llist">
+        <div class="li" id="m1ld1"><span class="ldot"></span>Analisis foto produk</div>
+        <div class="li" id="m1ld2"><span class="ldot"></span>Mendeteksi warna & material</div>
+        <div class="li" id="m1ld3"><span class="ldot"></span>Menyusun prompt sinematik</div>
+        <div class="li" id="m1ld4"><span class="ldot"></span>Membuat script & panduan</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pnl" id="m1p4">
+    <div class="rhdr"><div><div class="rtitle" id="m1rt">Hasil</div><div class="rmeta" id="m1rm">Modul 1</div></div><div class="rbadge rb1">Prompt ✦</div></div>
+    <div class="sec"><div class="seclbl">Analisis Visual AI</div><div class="aggrid" id="m1ag"></div></div>
+    <div class="sec"><div class="seclbl">Prompt Sinematik per Platform</div><div id="m1pt"></div>
+      <div class="tip tip1"><strong>💡 Cara pakai:</strong> Copy prompt → buka platform AI video (Hailuo/Kling) → upload foto produk yang sama → paste prompt → generate.</div>
+    </div>
+    <div class="sec"><div class="seclbl">Script Konten Bahasa Indonesia</div><div id="m1sc"></div></div>
+    <div class="sec"><div class="seclbl">Panduan Produksi</div><div id="m1st"></div></div>
+    <div class="divider"></div>
+    <div class="btn-row"><button class="btn bs" onclick="m1Step(1)">🔄 Produk Baru</button><button class="btn b1" onclick="genM1Var()">✦ 10 Variasi Prompt</button></div>
+  </div>
+
+  <div class="pnl" id="m1var">
+    <div class="rhdr"><div><div class="rtitle">10 Variasi Prompt Sinematik</div><div class="rmeta" id="m1vrm">Pendekatan berbeda</div></div><div class="rbadge rb1">Variasi</div></div>
+    <div id="m1vro"></div>
+    <div class="btn-row" style="margin-top:14px"><button class="btn bs" onclick="showP('m1p4')">← Hasil</button><button class="btn b1" onclick="m1Step(1)">🔄 Baru</button></div>
+  </div>
+</div>
+
+<!-- ==================== MODUL 2 ==================== -->
+<div class="mod" id="m2">
+  <div class="snav">
+    <div class="si"><div class="snum a2" id="m2n1">1</div><span class="slbl on" id="m2l1">Upload</span></div><div class="sline"></div>
+    <div class="si"><div class="snum" id="m2n2">2</div><span class="slbl" id="m2l2">Pengaturan</span></div><div class="sline"></div>
+    <div class="si"><div class="snum" id="m2n3">3</div><span class="slbl" id="m2l3">Hasil</span></div>
+  </div>
+
+  <div class="pnl show" id="m2p1">
+    <div class="infobox">
+      <div class="infot">🔄 Product Swap — FLUX Kontext (Fal.ai)</div>
+      <div class="ilist">
+        <div class="ii"><span style="color:var(--b);font-weight:700">→</span>Upload foto scene yang ada produk lama</div>
+        <div class="ii"><span style="color:var(--b);font-weight:700">→</span>Jelaskan produk baru (nama + ciri visual)</div>
+        <div class="ii"><span style="color:var(--b);font-weight:700">→</span>FLUX Kontext edit foto sesuai instruksi teks</div>
+        <div class="ii"><span style="color:var(--b);font-weight:700">→</span>Tanpa API Key → otomatis fallback Pollinations (generate foto baru dari teks, bukan edit asli)</div>
+      </div>
+    </div>
+    <div class="sublbl">Foto background / scene (dengan produk lama)</div>
+    <div class="upz" ondragover="dragOver(event,this)" ondragleave="dragLeave(this)" ondrop="dropFile(event,'m2bg')">
+      <input type="file" accept="image/*" onchange="fileChanged(event,'m2bg')">
+      <span class="upz-ico">🖼</span><div class="upz-t">Klik atau drag foto scene</div><div class="upz-s">Foto yang ada produk ingin diganti</div>
+    </div>
+    <div class="prev" id="m2bgprev"><img id="m2bgimg" alt="scene"><div class="prev-ov"><span class="prev-lbl">Foto scene tersimpan</span><button class="chg" onclick="clearFile('m2bg')">🔄 Ganti</button></div></div>
+    <button class="btn b2" style="margin-top:6px" onclick="m2Step(2)">Lanjut → Pengaturan</button>
+  </div>
+
+  <div class="pnl" id="m2p2">
+    <div class="frow">
+      <div class="field"><label>Nama Produk Baru</label><input id="m2name" placeholder="Smart Watch Series X"></div>
+      <div class="field"><label>Penempatan</label><input id="m2place" placeholder="di meja, di tangan kanan..."></div>
+    </div>
+    <div class="field" style="margin-bottom:14px"><label>Ciri Visual Produk Baru</label><textarea id="m2desc" rows="2" placeholder="Warna hitam matte, layar bulat, strap silikon..."></textarea></div>
+    <div class="keybox">
+      <div class="keybox-title">🔑 Fal.ai API Key</div>
+      <div class="field"><label>API Key (opsional)</label><input type="password" id="m2key" placeholder="fal_..."><span class="fnote">Dari <a href="https://fal.ai/dashboard/keys" target="_blank">fal.ai/dashboard/keys</a> — kosongkan untuk pakai fallback gratis Pollinations</span></div>
+    </div>
+    <div id="m2err" class="err-box"></div>
+    <div class="btn-row"><button class="btn bs" onclick="m2Step(1)">← Kembali</button><button class="btn b2" onclick="genM2()">🔄 Proses Product Swap</button></div>
+  </div>
+
+  <div class="pnl" id="m2ld">
+    <div class="prog-wrap">
+      <div class="prog-ring c2"></div>
+      <div class="prog-t" id="m2prt">Memproses product swap...</div>
+      <div class="prog-s" id="m2prs">FLUX Kontext sedang mengganti produk di foto</div>
+      <div class="prog-bar"><div class="prog-fill c2" id="m2bar" style="width:0%"></div></div>
+      <div class="prog-pct" id="m2pct">0%</div>
+    </div>
+  </div>
+
+  <div class="pnl" id="m2p3">
+    <div class="rhdr"><div><div class="rtitle" id="m2rt">Hasil Product Swap</div><div class="rmeta" id="m2rm">FLUX Kontext · Foto</div></div><div class="rbadge rb2">Modul 2 🔄</div></div>
+    <div class="out-wrap">
+      <div class="out-img-wrap" id="m2out-wrap"><img id="m2outimg" alt="hasil swap"><span class="out-badge">✦ AI Generated</span></div>
+      <a id="m2dlbtn" class="dl-btn" download="product-swap-result.png">⬇ Download Foto Hasil</a>
+    </div>
+    <div id="m2fbtip"></div>
+    <div class="btn-row"><button class="btn bs" onclick="m2Step(1)">🔄 Coba Lagi</button><button class="btn b2" onclick="switchTab(0)">→ Modul 1</button></div>
+  </div>
+</div>
+
+<!-- ==================== MODUL 3 ==================== -->
+<div class="mod" id="m3">
+  <div class="snav">
+    <div class="si"><div class="snum a3" id="m3n1">1</div><span class="slbl on" id="m3l1">Engine & Foto</span></div><div class="sline"></div>
+    <div class="si"><div class="snum" id="m3n2">2</div><span class="slbl" id="m3l2">Produk</span></div><div class="sline"></div>
+    <div class="si"><div class="snum" id="m3n3">3</div><span class="slbl" id="m3l3">Generate</span></div><div class="sline"></div>
+    <div class="si"><div class="snum" id="m3n4">4</div><span class="slbl" id="m3l4">Video</span></div>
+  </div>
+
+  <div class="pnl show" id="m3p1">
+    <div class="infobox">
+      <div class="infot">🧑‍🎤 AI Avatar — Suara ElevenLabs Built-in (Lipsync Otomatis)</div>
+      <div class="ilist">
+        <div class="ii"><span style="color:var(--p);font-weight:700">→</span>Pilih engine avatar & upload/pilih foto wajah</div>
+        <div class="ii"><span style="color:var(--p);font-weight:700">→</span>Tulis script → ElevenLabs generate suara natural (opsional)</div>
+        <div class="ii"><span style="color:var(--p);font-weight:700">→</span>Output: video .mp4 siap upload</div>
+      </div>
+    </div>
+    <div class="sublbl">Engine Avatar</div>
+    <div class="scgrid" id="m3engrid">
+      <div class="sc on" data-eng="did" onclick="pickEngine(this,'did')"><div class="sc-top"><div class="sc-ico">🆓</div><div><div class="scn">D-ID</div><div class="scd">Free tier, avatar preset tersedia, sudah teruji stabil</div></div></div></div>
+      <div class="sc" data-eng="heygen" onclick="pickEngine(this,'heygen')"><div class="sc-top"><div class="sc-ico">💎</div><div><div class="scn">HeyGen <span class="betatag">BERBAYAR</span></div><div class="scd">Kualitas tinggi, tapi butuh API credit berbayar — trial gratis tidak berlaku untuk API</div></div></div></div>
+    </div>
+    <div class="tip tip3" id="m3avnote" style="display:none">⚠️ HeyGen butuh upload foto wajah sendiri — avatar preset tidak didukung di engine ini.</div>
+    <div class="sublbl" style="margin-top:14px">Upload foto wajah untuk avatar</div>
+    <div class="upz" ondragover="dragOver(event,this)" ondragleave="dragLeave(this)" ondrop="dropFile(event,'m3face')">
+      <input type="file" accept="image/*" onchange="fileChanged(event,'m3face')">
+      <span class="upz-ico">🤳</span><div class="upz-t">Klik atau drag foto wajah</div><div class="upz-s">Selfie atau foto wajah jelas menghadap depan</div>
+    </div>
+    <div class="prev" id="m3faceprev"><img id="m3faceimg" alt="wajah"><div class="prev-ov"><span class="prev-lbl">Foto tersimpan</span><button class="chg" onclick="clearFile('m3face')">🔄 Ganti</button></div></div>
+    <div class="sublbl" style="margin-top:4px">Atau pilih avatar preset (khusus D-ID)</div>
+    <div class="tip tip3" style="margin-bottom:10px">ℹ️ Kelima preset di bawah memakai 1 foto contoh dari dokumentasi resmi D-ID (ada watermark "D-iD", hasilnya kurang natural) — cocok untuk tes cepat doang. Untuk hasil bersih tanpa watermark, pakai "Foto Sendiri" (perlu imgbb key di Step 3).</div>
+    <div class="avgrid">
+      <div class="avc" data-av="none" onclick="pickAV(this)"><span class="ave">🤳</span><div class="avn">Foto Sendiri</div><div class="avt">Pakai foto yang diupload</div></div>
+      <div class="avc on" data-av="woman1" onclick="pickAV(this)"><span class="ave">👩</span><div class="avn">Cewek Muda</div><div class="avt">18–25, friendly</div></div>
+      <div class="avc" data-av="man1" onclick="pickAV(this)"><span class="ave">👨</span><div class="avn">Cowok Muda</div><div class="avt">18–25, casual</div></div>
+      <div class="avc" data-av="woman2" onclick="pickAV(this)"><span class="ave">👩‍💼</span><div class="avn">Profesional Wanita</div><div class="avt">25–35, elegant</div></div>
+      <div class="avc" data-av="man2" onclick="pickAV(this)"><span class="ave">👨‍💼</span><div class="avn">Profesional Pria</div><div class="avt">25–35, authority</div></div>
+      <div class="avc" data-av="influencer" onclick="pickAV(this)"><span class="ave">🌟</span><div class="avn">Influencer Vibe</div><div class="avt">Stylish, expressive</div></div>
+    </div>
+    <button class="btn b3" onclick="m3Step(2)">Lanjut → Data Produk →</button>
+  </div>
+
+  <div class="pnl" id="m3p2">
+    <div class="frow">
+      <div class="field"><label>Nama Produk</label><input id="m3name" placeholder="Smart Watch Series X"></div>
+      <div class="field"><label>Harga</label><input id="m3price" placeholder="Rp 890.000"></div>
+    </div>
+    <div class="field" style="margin-bottom:7px"><label>Platform Affiliate</label><select id="m3shop"><option>Tokopedia</option><option>Shopee</option><option>Lazada</option><option>TikTok Shop</option><option>Blibli</option></select></div>
+    <div class="field" style="margin-bottom:14px"><label>Keunggulan Produk</label><textarea id="m3desc" rows="2" placeholder="Tahan air, baterai 7 hari..."></textarea></div>
+    <div class="btn-row"><button class="btn bs" onclick="m3Step(1)">← Kembali</button><button class="btn b3" onclick="m3Step(3)">Lanjut → Generate →</button></div>
+  </div>
+
+  <div class="pnl" id="m3p3">
+    <div class="field"><label>Script Avatar (yang akan dibacakan)</label><textarea id="m3script" rows="5" placeholder="Script akan di-generate otomatis, atau tulis manual..." oninput="document.getElementById('m3charcount').textContent = this.value.length + ' karakter (ElevenLabs free tier: 10.000/bulan)'"></textarea><span class="fnote" id="m3charcount">0 karakter (ElevenLabs free tier: 10.000/bulan)</span></div>
+    <button class="btn bs" style="margin-bottom:10px" onclick="autoScript()">✦ Auto Generate Script dari Data Produk</button>
+    <span class="fnote" style="display:block;margin-bottom:14px">Klik beberapa kali untuk dapat variasi kalimat berbeda (10 gaya template berbeda, dipilih random)</span>
+
+    <div class="keybox"><div class="keybox-title">🖼 imgbb API Key</div><div class="field"><label>imgbb API Key (wajib kalau pilih "Foto Sendiri" di Step 1)</label><input type="password" id="m3imgbbkey" placeholder="imgbb API Key..."><span class="fnote">Dari <a href="https://api.imgbb.com/" target="_blank">api.imgbb.com</a> — gratis. D-ID wajib URL foto asli, jadi fotomu di-upload dulu ke imgbb. Kosongkan kalau pakai avatar preset.</span></div></div>
+
+    <div class="keybox" id="m3key-did">
+      <div class="keybox-title">🔑 D-ID API Key</div>
+      <div class="field"><label>Suara di Video (suara asli yang terdengar di video)</label><select id="m3didvoice"><option value="id-ID-GadisNeural">Wanita (Gadis)</option><option value="id-ID-ArdiNeural">Pria (Ardi)</option></select><span class="fnote">Cuma 2 suara Indonesia resmi yang tersedia di Microsoft Azure — Gadis & Ardi, tidak ada lagi selain ini</span></div>
+      <div class="field"><label>Basic Auth</label><input type="password" id="m3key" placeholder="email:password (base64) atau API key..."><span class="fnote">Dari <a href="https://studio.d-id.com" target="_blank">studio.d-id.com</a> — gratis, 20 kredit. Pakai key persis seperti yang diberikan, tanpa diubah.</span></div>
+    </div>
+    <div class="keybox" id="m3key-heygen" style="display:none">
+      <div class="keybox-title">🔑 HeyGen API Key <span class="betatag">BERBAYAR</span></div>
+      <div class="field"><label>API Key</label><input type="password" id="m3hgkey" placeholder="HeyGen API Key..."><span class="fnote">Dari <a href="https://app.heygen.com/settings?nav=API" target="_blank">app.heygen.com</a> — butuh API credit berbayar</span></div>
+    </div>
+    <div class="keybox">
+      <div class="keybox-title">🎙 ElevenLabs Voice (HANYA untuk bonus audio terpisah, BUKAN suara di video)</div>
+      <div class="field"><label>Voice ID dari Akunmu Sendiri</label><input type="text" id="m3voice" placeholder="contoh: 21m00Tcm4TlvDq8ikWAM" value="21m00Tcm4TlvDq8ikWAM"><span class="fnote">PENTING: free tier ElevenLabs tidak bisa pakai voice ID dari Voice Library lewat API, apapun namanya. Buka <a href="https://elevenlabs.io/app/voice-lab" target="_blank">elevenlabs.io</a> → login → menu "My Voices" → klik salah satu suara yang SUDAH ADA di akunmu → titik tiga (⋮) → "Copy voice ID" → paste di sini.</span></div>
+      <div class="field"><label>ElevenLabs API Key (opsional untuk D-ID, wajib untuk HeyGen)</label><input type="password" id="m3elkey" placeholder="ElevenLabs API Key..."><span class="fnote">Dari <a href="https://elevenlabs.io" target="_blank">elevenlabs.io</a> — free tier 10.000 karakter/bulan. Kosongkan kalau D-ID dan mau pakai suara built-in Microsoft Indonesia.</span></div>
+    </div>
+    <div id="m3err" class="err-box"></div>
+    <div class="btn-row"><button class="btn bs" onclick="m3Step(2)">← Kembali</button><button class="btn b3" onclick="genM3()">🎬 Generate Video Avatar</button></div>
+  </div>
+
+  <div class="pnl" id="m3ld">
+    <div class="prog-wrap">
+      <div class="prog-ring c3"></div>
+      <div class="prog-t" id="m3prt">Memproses...</div>
+      <div class="prog-s">Mohon tunggu</div>
+      <div class="prog-bar"><div class="prog-fill c3" id="m3bar" style="width:10%"></div></div>
+      <div class="prog-pct" id="m3pct">Mengirim...</div>
+    </div>
+  </div>
+
+  <div class="pnl" id="m3p4">
+    <div class="rhdr"><div><div class="rtitle" id="m3rt">Video Avatar Siap! 🎉</div><div class="rmeta" id="m3rm">Video .mp4</div></div><div class="rbadge rb3">Modul 3 ✦</div></div>
+    <div class="out-wrap">
+      <div class="out-vid-wrap"><video id="m3vid" controls playsinline><source id="m3vidsrc" type="video/mp4"></video><span class="out-badge">✦ AI Generated Video</span></div>
+      <a id="m3dlbtn" class="dl-btn" download="avatar-video.mp4">⬇ Download Video .mp4</a>
+      <div id="m3extra"></div>
+    </div>
+    <div class="tip tip3"><strong>💡 Next step:</strong> Kalau pakai D-ID, video sudah lengkap dengan suara built-in Microsoft (otomatis lipsync). Kalau ada bonus file audio ElevenLabs di atas, itu opsional buat di-sync manual di CapCut kalau mau suara yang lebih natural. Download → upload ke TikTok/Reels/Shopee Video dengan link affiliate di bio.</div>
+    <div class="btn-row" style="margin-top:14px"><button class="btn bs" onclick="m3Step(1)">🔄 Video Baru</button><button class="btn b3" onclick="switchTab(0)">→ Modul 1</button></div>
+  </div>
+</div>
+
+<!-- ==================== MODUL 4 ==================== -->
+<div class="mod" id="m4">
+  <div class="snav">
+    <div class="si"><div class="snum a4" id="m4n1">1</div><span class="slbl on" id="m4l1">Upload Foto</span></div><div class="sline"></div>
+    <div class="si"><div class="snum" id="m4n2">2</div><span class="slbl" id="m4l2">Pengaturan</span></div><div class="sline"></div>
+    <div class="si"><div class="snum" id="m4n3">3</div><span class="slbl" id="m4l3">Hasil</span></div>
+  </div>
+
+  <div class="pnl show" id="m4p1">
+    <div class="infobox">
+      <div class="infot">🎭 Face Swap — Cara Kerja</div>
+      <div class="ilist">
+        <div class="ii"><span style="color:var(--y);font-weight:700">→</span>Upload foto sumber (foto yang wajahnya mau diganti)</div>
+        <div class="ii"><span style="color:var(--y);font-weight:700">→</span>Upload foto wajah target (wajah yang ingin dipasang)</div>
+        <div class="ii"><span style="color:var(--y);font-weight:700">→</span>AI swap wajah secara seamless & realistis (100% gratis)</div>
+      </div>
+    </div>
+    <div class="sublbl">Foto sumber (wajah yang akan diganti)</div>
+    <div class="upz" ondragover="dragOver(event,this)" ondragleave="dragLeave(this)" ondrop="dropFile(event,'m4src')">
+      <input type="file" accept="image/*" onchange="fileChanged(event,'m4src')">
+      <span class="upz-ico">🖼</span><div class="upz-t">Klik atau drag foto sumber</div><div class="upz-s">Foto yang wajahnya ingin diganti</div>
+    </div>
+    <div class="prev" id="m4srcprev"><img id="m4srcimg" alt="sumber"><div class="prev-ov"><span class="prev-lbl">Foto sumber tersimpan</span><button class="chg" onclick="clearFile('m4src')">🔄 Ganti</button></div></div>
+    <div class="sublbl" style="margin-top:8px">Foto wajah target (wajah yang ingin dipasang)</div>
+    <div class="upz" ondragover="dragOver(event,this)" ondragleave="dragLeave(this)" ondrop="dropFile(event,'m4tgt')">
+      <input type="file" accept="image/*" onchange="fileChanged(event,'m4tgt')">
+      <span class="upz-ico">🤳</span><div class="upz-t">Klik atau drag foto wajah target</div><div class="upz-s">Wajah yang ingin dipasang ke foto sumber</div>
+    </div>
+    <div class="prev" id="m4tgtprev"><img id="m4tgtimg" alt="target"><div class="prev-ov"><span class="prev-lbl">Wajah target tersimpan</span><button class="chg" onclick="clearFile('m4tgt')">🔄 Ganti</button></div></div>
+    <button class="btn b4" style="margin-top:6px" onclick="m4Step(2)">Lanjut → Pengaturan</button>
+  </div>
+
+  <div class="pnl" id="m4p2">
+    <div class="keybox">
+      <div class="keybox-title">🔑 RapidAPI Key — 100% Gratis</div>
+      <div class="field"><label>RapidAPI Key</label><input type="password" id="m4key" placeholder="RapidAPI Key..."><span class="fnote">Daftar gratis di <a href="https://rapidapi.com/ai-engine-ai-engine-default/api/deepfake-face-swap-ai" target="_blank">rapidapi.com</a> → klik "Subscribe" pilih paket Basic ($0) → copy key dari tab "Endpoints". 100 swap/bulan gratis, tanpa kartu kredit.</span></div>
+    </div>
+    <div id="m4err" class="err-box"></div>
+    <div class="btn-row"><button class="btn bs" onclick="m4Step(1)">← Kembali</button><button class="btn b4" onclick="genM4()">🎭 Proses Face Swap</button></div>
+  </div>
+
+  <div class="pnl" id="m4ld">
+    <div class="prog-wrap">
+      <div class="prog-ring c4"></div>
+      <div class="prog-t">Memproses face swap...</div>
+      <div class="prog-s">AI sedang mengganti wajah secara seamless</div>
+      <div class="prog-bar"><div class="prog-fill c4" id="m4bar" style="width:0%"></div></div>
+      <div class="prog-pct" id="m4pct">0%</div>
+    </div>
+  </div>
+
+  <div class="pnl" id="m4p3">
+    <div class="rhdr"><div><div class="rtitle" id="m4rt">Hasil Face Swap</div><div class="rmeta">RapidAPI · Foto</div></div><div class="rbadge rb4">Modul 4 🎭</div></div>
+    <div class="out-wrap">
+      <div class="out-img-wrap"><img id="m4outimg" alt="hasil face swap"><span class="out-badge">✦ AI Face Swap</span></div>
+      <a id="m4dlbtn" class="dl-btn" download="face-swap-result.png">⬇ Download Foto Hasil</a>
+    </div>
+    <div class="btn-row"><button class="btn bs" onclick="m4Step(1)">🔄 Coba Lagi</button><button class="btn b4" onclick="switchTab(2)">→ Modul 3</button></div>
+  </div>
+</div>
+
+<!-- ==================== MODUL 5 ==================== -->
+<div class="mod" id="m5">
+  <div class="snav">
+    <div class="si"><div class="snum a5" id="m5n1">1</div><span class="slbl on" id="m5l1">Deskripsi</span></div><div class="sline"></div>
+    <div class="si"><div class="snum" id="m5n2">2</div><span class="slbl" id="m5l2">Hasil</span></div>
+  </div>
+
+  <div class="pnl show" id="m5p1">
+    <div class="infobox">
+      <div class="infot">🖼 Generate Foto</div>
+      <div class="ilist">
+        <div class="ii"><span style="color:var(--t);font-weight:700">→</span>Cocok untuk thumbnail, banner, foto produk, atau gambar promosi</div>
+        <div class="ii"><span style="color:var(--t);font-weight:700">→</span>Cukup deskripsikan gambar yang diinginkan dalam teks</div>
+      </div>
+    </div>
+    <div class="sublbl">Engine</div>
+    <div class="scgrid" id="m5eng">
+      <div class="sc on" data-eng="pollinations" onclick="pickM5Engine(this,'pollinations')"><div class="sc-top"><div class="sc-ico">🌸</div><div><div class="scn">Pollinations</div><div class="scd">100% gratis, tanpa API key</div></div></div></div>
+      <div class="sc" data-eng="fal" onclick="pickM5Engine(this,'fal')"><div class="sc-top"><div class="sc-ico">⚡</div><div><div class="scn">FLUX Dev</div><div class="scd">Kualitas lebih tinggi, berbayar (Fal.ai)</div></div></div></div>
+    </div>
+    <div class="field"><label>Jenis Konten</label><select id="m5type"><option>Thumbnail</option><option>Banner</option><option>Foto Produk</option><option>Gambar Promosi</option><option>Lainnya</option></select></div>
+    <div class="field" style="margin-bottom:14px"><label>Deskripsi Gambar</label><textarea id="m5prompt" rows="4" placeholder="Contoh: thumbnail YouTube review smartwatch hitam, background gradient ungu-biru, teks besar 'REVIEW JUJUR', gaya modern minimalis"></textarea></div>
+    <div class="sublbl">Aspek Rasio</div>
+    <div class="pgrid" id="m5ar">
+      <div class="pc" data-ar="square_hd" onclick="pickDur(this,'m5ar')"><div class="pe">⬛</div><div class="pn">1:1</div></div>
+      <div class="pc" data-ar="landscape_16_9" onclick="pickDur(this,'m5ar')"><div class="pe">🖥</div><div class="pn">16:9</div></div>
+      <div class="pc" data-ar="portrait_16_9" onclick="pickDur(this,'m5ar')"><div class="pe">📱</div><div class="pn">9:16</div></div>
+      <div class="pc" data-ar="portrait_4_3" onclick="pickDur(this,'m5ar')"><div class="pe">🖼</div><div class="pn">4:5</div></div>
+    </div>
+    <div class="keybox" id="m5key-fal" style="display:none">
+      <div class="keybox-title">🔑 Fal.ai API Key</div>
+      <div class="field"><label>API Key</label><input type="password" id="m5key" placeholder="fal_..."><span class="fnote">Dari <a href="https://fal.ai/dashboard/keys" target="_blank">fal.ai/dashboard/keys</a></span></div>
+    </div>
+    <div id="m5err" class="err-box"></div>
+    <button class="btn b5" onclick="genM5()">✦ Generate Foto</button>
+  </div>
+
+  <div class="pnl" id="m5ld">
+    <div class="ldwrap"><div class="ring c5"></div><div class="lt" id="m5lt">AI sedang membuat gambar...</div><div class="ls">Biasanya 5-15 detik</div></div>
+  </div>
+
+  <div class="pnl" id="m5p2">
+    <div class="rhdr"><div><div class="rtitle">Foto Siap! 🎉</div><div class="rmeta" id="m5rm">Pollinations · Foto</div></div><div class="rbadge rb5">Modul 5 🖼</div></div>
+    <div class="out-wrap">
+      <div class="out-img-wrap"><img id="m5outimg" alt="hasil foto"><span class="out-badge">✦ AI Generated</span></div>
+      <a id="m5dlbtn" class="dl-btn" download="generated-photo.png">⬇ Download Foto</a>
+    </div>
+    <div class="btn-row"><button class="btn bs" onclick="setNav('m5',1,2,'a5');showP('m5p1')">🔄 Buat Lagi</button><button class="btn b5" onclick="genM5()">✦ Generate Ulang</button></div>
+  </div>
+</div>
+
+<!-- ==================== MODUL 6 ==================== -->
+<div class="mod" id="m6">
+  <div class="snav">
+    <div class="si"><div class="snum a6" id="m6n1">1</div><span class="slbl on" id="m6l1">Konsep</span></div><div class="sline"></div>
+    <div class="si"><div class="snum" id="m6n2">2</div><span class="slbl" id="m6l2">Hasil</span></div>
+  </div>
+
+  <div class="pnl show" id="m6p1">
+    <div class="infobox">
+      <div class="infot">🎥 Generate Video — Quick Motion Prompt (100% Gratis)</div>
+      <div class="ilist">
+        <div class="ii"><span style="color:var(--pk);font-weight:700">→</span>AI susun 3 variasi prompt sinematik dari deskripsimu</div>
+        <div class="ii"><span style="color:var(--pk);font-weight:700">→</span>Kamu paste manual ke salah satu situs gratis pilihanmu</div>
+      </div>
+    </div>
+    <div class="sublbl">Mode</div>
+    <div class="scgrid" id="m6mode">
+      <div class="sc on" data-m="text" onclick="pickM6Mode(this,'text')"><div class="sc-top"><div class="sc-ico">📝</div><div><div class="scn">Text to Video</div><div class="scd">Dari deskripsi teks saja</div></div></div></div>
+      <div class="sc" data-m="image" onclick="pickM6Mode(this,'image')"><div class="sc-top"><div class="sc-ico">🖼</div><div><div class="scn">Image to Video</div><div class="scd">Animasikan foto produk</div></div></div></div>
+    </div>
+    <div id="m6imgzone" style="display:none">
+      <div class="sublbl">Upload foto produk</div>
+      <div class="upz" ondragover="dragOver(event,this)" ondragleave="dragLeave(this)" ondrop="dropFile(event,'m6img')">
+        <input type="file" accept="image/*" onchange="fileChanged(event,'m6img')">
+        <span class="upz-ico">📸</span><div class="upz-t">Klik atau drag foto produk</div><div class="upz-s">AI ikut menganalisis foto ini kalau engine-nya support vision</div>
+      </div>
+      <div class="prev" id="m6imgprev"><img id="m6imgimg" alt="produk"><div class="prev-ov"><span class="prev-lbl">Foto tersimpan</span><button class="chg" onclick="clearFile('m6img')">🔄 Ganti</button></div></div>
+    </div>
+    <div class="field" style="margin-bottom:14px"><label>Deskripsi / Motion Prompt</label><textarea id="m6prompt" rows="3" placeholder="Contoh: kamera berputar perlahan mengelilingi produk, lighting studio dramatis, gerakan halus sinematik"></textarea></div>
+    <div class="sublbl">Durasi Target</div>
+    <div class="dgrid" id="m6dur">
+      <div class="pc" data-d="5 detik" onclick="pickDur(this,'m6dur')"><div class="pe">⚡</div><div class="pn">5 detik</div></div>
+      <div class="pc" data-d="10 detik" onclick="pickDur(this,'m6dur')"><div class="pe">🎬</div><div class="pn">10 detik</div></div>
+    </div>
+    <div class="keybox">
+      <div class="keybox-title">🤖 Engine AI (terpisah dari Modul 1)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px" id="m6agents">
+        <div class="pc" data-ag="gemini" onclick="pickAgent(this,'m6')"><div class="pe">♊</div><div class="pn">Gemini Flash</div><div style="font-size:9px;color:var(--mt)">Vision · 1500/hari</div></div>
+        <div class="pc" data-ag="groq" onclick="pickAgent(this,'m6')"><div class="pe">⚡</div><div class="pn">Groq</div><div style="font-size:9px;color:var(--mt)">Gratis, teks saja</div></div>
+        <div class="pc" data-ag="openrouter" onclick="pickAgent(this,'m6')"><div class="pe">🔀</div><div class="pn">OpenRouter</div><div style="font-size:9px;color:var(--mt)">Satu key, pilih model</div></div>
+      </div>
+      <div id="m6key-gemini"><div class="field"><label>Gemini API Key</label><input type="password" id="m6kg" placeholder="AIza..."><span class="fnote">Dari <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a></span></div></div>
+      <div id="m6key-openrouter" style="display:none">
+        <div class="field"><label>Model OpenRouter</label><select id="m6ormodel">
+          <option value="google/gemma-3-27b-it:free">Gemma 3 27B — GRATIS (vision)</option>
+          <option value="qwen/qwen2.5-vl-72b-instruct:free">Qwen2.5-VL 72B — GRATIS (vision)</option>
+          <option value="meta-llama/llama-3.2-11b-vision-instruct:free">Llama 3.2 11B Vision — GRATIS (vision)</option>
+          <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B — GRATIS (teks saja)</option>
+        </select></div>
+        <div class="field"><label>Model ID Custom (opsional)</label><input type="text" id="m6ormodel_custom" placeholder="contoh: google/gemma-3-27b-it:free"></div>
+        <div class="field"><label>OpenRouter API Key</label><input type="password" id="m6kor" placeholder="sk-or-..."><span class="fnote">Dari <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a></span></div>
+      </div>
+      <div id="m6key-groq" style="display:none">
+      <div class="divider"></div>
+      <div class="field"><label>Groq API Key</label><input type="password" id="m6kgroq" placeholder="gsk_..."><span class="fnote">Dari <a href="https://console.groq.com" target="_blank">console.groq.com</a> — gratis</span></div>
+      </div>
+    </div>
+    <div id="m6err" class="err-box"></div>
+    <button class="btn b6" onclick="genM6()">✦ Generate 10 Variasi Prompt</button>
+  </div>
+
+  <div class="pnl" id="m6ld">
+    <div class="ldwrap"><div class="ring c6"></div><div class="lt">AI menyusun variasi prompt sinematik...</div><div class="ls">Mohon tunggu sebentar</div></div>
+  </div>
+
+  <div class="pnl" id="m6p2">
+    <div class="rhdr"><div><div class="rtitle">10 Variasi Prompt Siap</div><div class="rmeta" id="m6rm">Mode manual</div></div><div class="rbadge rb6">Modul 6</div></div>
+    <div class="sec"><div class="seclbl">Prompt Sinematik (pilih salah satu, Copy)</div><div id="m6promptcard"></div></div>
+    <div class="sec"><div class="seclbl">Pilih Salah Satu Situs Gratis</div><div id="m6sites"></div></div>
+    <div class="tip tip3"><strong>💡 Cara pakai:</strong> Buka salah satu situs → daftar gratis (kalau belum punya akun) → paste salah satu prompt di atas → kalau mode foto, upload juga foto produknya → Generate → download hasilnya.</div>
+    <div class="btn-row" style="margin-top:14px"><button class="btn bs" onclick="setNav('m6',1,2,'a6');showP('m6p1')">🔄 Buat Lagi</button><button class="btn b6" onclick="switchTab(0)">→ Modul 1</button></div>
+  </div>
+</div>
+
+</div>
+<div class="footer">
+  <div>AffiliateMotion Pro — <a href="https://linkedin.com/in/daffanovendraaditama" target="_blank">Daffa Novendra Aditama</a></div>
+  <div style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:16px">
+    <a href="https://github.com/Tama260" target="_blank">💻 GitHub</a>
+    <a href="https://linkedin.com/in/daffanovendraaditama" target="_blank">💼 LinkedIn</a>
+  </div>
+  <div style="margin-top:8px">AI Automation Engineer • Gemini · Groq · OpenRouter · RapidAPI · Pollinations · D-ID · ElevenLabs · imgbb</div>
+</div>
+
+<script>
+const FILES = {};
+function toggleTheme() {
+  const html = document.documentElement;
+  const isLight = html.getAttribute('data-theme') === 'light';
+  html.setAttribute('data-theme', isLight ? 'dark' : 'light');
+  document.getElementById('themeBtn').textContent = isLight ? '🌙' : '☀️';
+}
+function toggleAllKeys() {
+  const btn = document.getElementById('toggleKeysBtn');
+  const showing = btn.dataset.showing === '1';
+  document.querySelectorAll('input[type="password"]').forEach(function(i){ i.type = showing ? 'password' : 'text'; });
+  btn.dataset.showing = showing ? '0' : '1';
+  btn.textContent = showing ? '👁 Tampilkan Key' : '🔒 Sembunyikan Key';
+}
+function fileChanged(e, key) { const f = e.target.files[0]; if (f) loadFile(f, key); }
+function dropFile(e, key) { e.preventDefault(); e.currentTarget.classList.remove('dragging'); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) loadFile(f, key); }
+function dragOver(e, el) { e.preventDefault(); el.classList.add('dragging'); }
+function dragLeave(el) { el.classList.remove('dragging'); }
+function loadFile(file, key) {
+  const reader = new FileReader();
+  reader.onload = function(e) { FILES[key] = { b64: e.target.result.split(',')[1], mime: file.type, src: e.target.result, name: file.name }; showPreview(key); };
+  reader.readAsDataURL(file);
+}
+function showPreview(key) {
+  const d = FILES[key]; if (!d) return;
+  const prevEl = document.getElementById(key + 'prev'); const imgEl = document.getElementById(key + 'img');
+  const upzEl = prevEl ? prevEl.previousElementSibling : null;
+  if (imgEl) imgEl.src = d.src; if (prevEl) prevEl.style.display = 'block';
+  if (upzEl && upzEl.classList.contains('upz')) upzEl.style.display = 'none';
+}
+function clearFile(key) {
+  delete FILES[key];
+  const prevEl = document.getElementById(key + 'prev'); const imgEl = document.getElementById(key + 'img');
+  const upzEl = prevEl ? prevEl.previousElementSibling : null;
+  if (imgEl) imgEl.src = ''; if (prevEl) prevEl.style.display = 'none';
+  if (upzEl && upzEl.classList.contains('upz')) upzEl.style.display = 'block';
+}
+function switchTab(i) {
+  document.querySelectorAll('.tab').forEach((t, j) => t.classList.toggle('act', j === i));
+  document.querySelectorAll('.mod').forEach((m, j) => m.classList.toggle('show', j === i));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function showP(id) {
+  const mod = document.getElementById(id).closest('.mod');
+  mod.querySelectorAll('.pnl').forEach(p => p.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function setNav(mod, n, total, ac) {
+  for (let i = 1; i <= total; i++) {
+    const num = document.getElementById(mod + 'n' + i); const lbl = document.getElementById(mod + 'l' + i);
+    if (!num) continue;
+    if (i < n) { num.className = 'snum dn'; num.textContent = '✓'; }
+    else if (i === n) { num.className = 'snum ' + ac; num.textContent = i; if (lbl) lbl.className = 'slbl on'; }
+    else { num.className = 'snum'; num.textContent = i; if (lbl) lbl.className = 'slbl'; }
+  }
+}
+function m1Step(n) { setNav('m1', n, 4, 'a1'); showP(['m1p1','m1p2','m1p3','m1ld','m1p4'][n-1] || 'm1p1'); }
+function m2Step(n) { setNav('m2', n, 3, 'a2'); showP(['m2p1','m2p2','m2ld','m2p3'][n-1] || 'm2p1'); }
+function m3Step(n) { setNav('m3', n, 4, 'a3'); showP(['m3p1','m3p2','m3p3','m3ld','m3p4'][n-1] || 'm3p1'); }
+function m4Step(n) { setNav('m4', n, 3, 'a4'); showP(['m4p1','m4p2','m4ld','m4p3'][n-1] || 'm4p1'); }
+function pickSC(el, stateKey) { el.closest('.scgrid').querySelectorAll('.sc').forEach(c => c.classList.remove('on')); el.classList.add('on'); window[stateKey] = el.dataset.s; }
+function pickAV(el) { el.closest('.avgrid').querySelectorAll('.avc').forEach(c => c.classList.remove('on')); el.classList.add('on'); window.m3avatar = el.dataset.av; }
+function togPC(el) { const isOn = el.style.background && el.style.background !== ''; if (isOn) { el.style.borderColor=''; el.style.background=''; } else { el.style.borderColor='var(--r)'; el.style.background='var(--rg)'; } }
+function pickDur(el, gridId) {
+  document.getElementById(gridId).querySelectorAll('.pc').forEach(c => { c.style.borderColor=''; c.style.background=''; });
+  el.style.borderColor='var(--r)'; el.style.background='var(--rg)';
+  if (gridId === 'm1durs') window.m1dur = el.dataset.d;
+  if (gridId === 'm5ar') window.m5ar = el.dataset.ar;
+  if (gridId === 'm6dur') window.m6dur = el.dataset.d;
+}
+function pickAgent(el, mod) {
+  document.getElementById(mod + 'agents').querySelectorAll('.pc').forEach(c => { c.style.borderColor=''; c.style.background=''; c.querySelector('.pn').style.color=''; });
+  el.style.borderColor='var(--g)'; el.style.background='var(--bg_g)'; el.querySelector('.pn').style.color='var(--g)';
+  window[mod + 'agent'] = el.dataset.ag;
+  ['gemini','openrouter','groq'].forEach(a => { const kw = document.getElementById(mod + 'key-' + a); if (kw) kw.style.display = a === el.dataset.ag ? 'block' : 'none'; });
+}
+function pickEngine(el, eng) {
+  document.getElementById('m3engrid').querySelectorAll('.sc').forEach(c => c.classList.remove('on'));
+  el.classList.add('on'); window.m3engine = eng;
+  const note = document.getElementById('m3avnote');
+  const avgrid = document.querySelector('#m3p1 .avgrid');
+  if (eng === 'heygen') {
+    note.style.display = 'block';
+    avgrid.querySelectorAll('.avc').forEach(c => { if (c.dataset.av !== 'none') { c.style.opacity='0.35'; c.style.pointerEvents='none'; } });
+    const noneCard = avgrid.querySelector('[data-av="none"]'); if (noneCard) pickAV(noneCard);
+    document.getElementById('m3key-did').style.display = 'none';
+    document.getElementById('m3key-heygen').style.display = 'block';
+  } else {
+    note.style.display = 'none';
+    avgrid.querySelectorAll('.avc').forEach(c => { c.style.opacity=''; c.style.pointerEvents=''; });
+    document.getElementById('m3key-did').style.display = 'block';
+    document.getElementById('m3key-heygen').style.display = 'none';
+  }
+}
+function pickM5Engine(el, eng) {
+  document.getElementById('m5eng').querySelectorAll('.sc').forEach(function(c){ c.classList.remove('on'); });
+  el.classList.add('on'); window.m5engine = eng;
+  document.getElementById('m5key-fal').style.display = eng === 'fal' ? 'block' : 'none';
+}
+function pickM6Mode(el, m) {
+  document.getElementById('m6mode').querySelectorAll('.sc').forEach(c => c.classList.remove('on')); el.classList.add('on');
+  window.m6mode = m; document.getElementById('m6imgzone').style.display = m === 'image' ? 'block' : 'none';
+}
+function startLd(ids) {
+  ids.forEach(id => { const el = document.getElementById(id); if (el) el.className = 'li'; });
+  if (document.getElementById(ids[0])) document.getElementById(ids[0]).className = 'li on';
+  let i = 0;
+  return setInterval(() => {
+    if (i < ids.length - 1) { if (document.getElementById(ids[i])) document.getElementById(ids[i]).className = 'li dn'; i++; if (document.getElementById(ids[i])) document.getElementById(ids[i]).className = 'li on'; }
+  }, 1700);
+}
+function stopLd(t, ids) { clearInterval(t); ids.forEach(id => { const el = document.getElementById(id); if (el) el.className = 'li dn'; }); }
+function showErr(id, msg) { const el = document.getElementById(id); if (el) { el.innerHTML = '⚠️ ' + msg + ' <button onclick="copyErrText(this)" data-t="' + encodeURIComponent(msg) + '" style="margin-left:8px;background:rgba(255,255,255,0.12);border:none;color:inherit;font-size:10px;padding:2px 8px;border-radius:5px;cursor:pointer;font-family:var(--dm)">Copy</button>'; el.style.display = 'block'; } }
+function copyErrText(btn) { const txt = decodeURIComponent(btn.dataset.t); navigator.clipboard.writeText(txt).then(function(){ const o = btn.textContent; btn.textContent='✓'; setTimeout(function(){btn.textContent=o;},1500); }).catch(function(){}); }
+function hideErr(id) { const el = document.getElementById(id); if (el) el.style.display = 'none'; }
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function b64toBlob(b64, mime) { const bytes = atob(b64); const arr = new Uint8Array(bytes.length); for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i); return new Blob([arr], { type: mime }); }
+function blobToDataURL(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); }); }
+function parseJ(raw) {
+  try { return JSON.parse(raw.replace(/```json\n?|\n?```/g, '').trim()); }
+  catch (e) {
+    try { const s = raw.indexOf('{'); const en = raw.lastIndexOf('}'); if (s !== -1 && en > s) return JSON.parse(raw.slice(s, en+1)); } catch (e2) {}
+    return null;
+  }
+}
+function mkAG(items) { return '<div class="aggrid">' + items.map(function(it){ return '<div class="ag"><div class="aglbl">'+it[0]+'</div><div class="agval">'+(it[1]||'—')+'</div></div>'; }).join('') + '</div>'; }
+function mkPC(ico, name, badge, text) { const enc = encodeURIComponent(text); return '<div class="pcard"><div class="pcard-hd"><div class="pplat">'+ico+' '+name+'<span class="pbadge">'+badge+'</span></div><button class="cpbtn" data-t="'+enc+'" onclick="doCopy(this)">📋 Copy</button></div><div class="pbody">'+text+'</div></div>'; }
+function mkSB(tag, text) { return '<div class="sblk"><div class="sbtag">'+tag+'</div><div class="sbtext">'+(text||'—')+'</div></div>'; }
+function mkST(n, title, desc, tool) { return '<div class="stcard"><div class="stn">'+n+'</div><div><div class="st-t">'+(title||'—')+'</div><div class="st-d">'+(desc||'—')+'</div><div class="st-tool">'+(tool||'—')+'</div></div></div>'; }
+function doCopy(btn) {
+  const txt = decodeURIComponent(btn.dataset.t);
+  navigator.clipboard.writeText(txt).then(() => { const o = btn.textContent; btn.textContent = '✓ Tersalin!'; btn.classList.add('done'); setTimeout(() => { btn.textContent = o; btn.classList.remove('done'); }, 2000); })
+  .catch(() => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); btn.textContent='✓'; setTimeout(function(){btn.textContent='📋 Copy';},2000); });
+}
+
+// ===== AI TEXT/VISION ENGINES =====
+async function callGemini(key, parts) {
+  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + key, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ contents:[{parts:parts}], generationConfig:{temperature:0.7,maxOutputTokens:4000} }) });
+  if (!res.ok) { const e = await res.json().catch(function(){return{};}); throw new Error((e.error&&e.error.message) || 'Gemini error ' + res.status + (res.status===401?': API Key tidak valid':'')); }
+  const d = await res.json(); return (d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts&&d.candidates[0].content.parts[0]&&d.candidates[0].content.parts[0].text) || '';
+}
+async function callGroq(key, prompt) {
+  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', { method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+key}, body: JSON.stringify({ model:'llama-3.3-70b-versatile', messages:[{role:'system',content:'Respond ONLY with valid JSON, no markdown.'},{role:'user',content:prompt}], max_tokens:4000, temperature:0.7 }) });
+  if (!res.ok) { const e = await res.json().catch(function(){return{};}); throw new Error((e.error&&e.error.message) || 'Groq error ' + res.status + (res.status===401?': API Key tidak valid':'')); }
+  const d = await res.json(); return (d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content) || '';
+}
+async function callOpenRouter(key, model, promptText, images) {
+  let content = promptText;
+  if (images && images.length) {
+    content = images.map(function(i){ return {type:'image_url', image_url:{url:'data:'+i.mime+';base64,'+i.b64}}; });
+    content.push({type:'text', text: promptText});
+  }
+  const res = await fetch('https://openrouter.ai/api/v1/chat/completions', { method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+key}, body: JSON.stringify({ model: model, messages:[{role:'user', content: content}], max_tokens: 4000 }) });
+  if (!res.ok) { const e = await res.json().catch(function(){return{};}); const msg = (e.error&&e.error.message) || ('OpenRouter error ' + res.status); const raw = e.error && e.error.metadata && (e.error.metadata.raw || e.error.metadata.provider_name); throw new Error(msg + (raw ? ' — ' + (typeof raw==='string'?raw:JSON.stringify(raw)) : '') + (res.status===401?': API Key tidak valid':'')); }
+  const d = await res.json(); return (d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content) || '';
+}
+function getKey(mod) {
+  const ag = window[mod + 'agent'] || 'gemini';
+  if (ag === 'gemini') return (document.getElementById(mod + 'kg') || {}).value || '';
+  if (ag === 'openrouter') return (document.getElementById(mod + 'kor') || {}).value || '';
+  if (ag === 'groq') return (document.getElementById(mod + 'kgroq') || {}).value || '';
+  return '';
+}
+async function callAI(mod, prompt, images) {
+  images = images || [];
+  const ag = window[mod + 'agent'] || 'gemini';
+  const key = getKey(mod);
+  if (!key) throw new Error('Masukkan API Key terlebih dahulu');
+  if (ag === 'gemini') {
+    const parts = images.map(function(i){ return {inlineData:{mimeType:i.mime, data:i.b64}}; });
+    parts.push({text: prompt});
+    return parseJ(await callGemini(key, parts));
+  } else if (ag === 'groq') {
+    const pg = images.length ? (prompt + '\n(Tanpa gambar — field "analysis" wajib singkat 2-4 kata, misal "Tidak diketahui")') : prompt;
+    return parseJ(await callGroq(key, pg));
+  } else if (ag === 'openrouter') {
+    const customModel = (document.getElementById(mod+'ormodel_custom')||{}).value.trim();
+    const model = customModel || (document.getElementById(mod+'ormodel')||{}).value || 'meta-llama/llama-3.3-70b-instruct:free';
+    const visionModels = ['google/gemini-2.5-flash','anthropic/claude-3.5-haiku','google/gemma-3-27b-it:free','qwen/qwen2.5-vl-72b-instruct:free','meta-llama/llama-3.2-11b-vision-instruct:free'];
+    const supportsVision = customModel ? true : (visionModels.indexOf(model) !== -1);
+    const imgsToSend = supportsVision ? images : [];
+    const p2 = (!supportsVision && images.length) ? (prompt + '\n(Tanpa gambar — field "analysis" wajib singkat 2-4 kata, misal "Tidak diketahui")') : prompt;
+    return parseJ(await callOpenRouter(key, model, p2, imgsToSend));
+  }
+  return null;
+}
+
+// ===== FAL.AI HELPER (untuk M2 & M5 opsional) =====
+async function falRun(endpoint, key, body) {
+  const res = await fetch('https://fal.run/' + endpoint, { method:'POST', headers:{'Content-Type':'application/json','Authorization':'Key '+key}, body: JSON.stringify(body) });
+  if (!res.ok) { const e = await res.json().catch(function(){return{};}); throw new Error(e.detail || e.message || 'Fal error ' + res.status + (res.status===401?': API Key tidak valid':res.status===403?': Akses ditolak, cek API Key':'')); }
+  return await res.json();
+}
+
+// ===== imgbb upload helper (untuk M3 Foto Sendiri) =====
+async function imgbbUpload(key, blob) {
+  const fd = new FormData();
+  fd.append('image', blob);
+  const res = await fetch('https://api.imgbb.com/1/upload?key=' + key, { method:'POST', body: fd });
+  if (!res.ok) { const e = await res.json().catch(function(){return{};}); throw new Error((e.error&&e.error.message) || 'imgbb upload gagal (' + res.status + ')'); }
+  const d = await res.json();
+  const url = d.data && d.data.url;
+  if (!url) throw new Error('imgbb tidak mengembalikan URL foto');
+  return url;
+}
+
+// ===== MODUL 1 — PROMPT GENERATOR =====
+window.m1style = 'faceless'; window.m1agent = 'gemini'; window.m1dur = '15 detik';
+async function genM1() {
+  hideErr('m1err');
+  const key = getKey('m1');
+  if (!key) { showErr('m1err', 'Masukkan API Key terlebih dahulu'); return; }
+  const name = document.getElementById('m1name').value || 'Produk';
+  const price = document.getElementById('m1price').value || '';
+  const shop = document.getElementById('m1shop').value;
+  const desc = document.getElementById('m1desc').value || '';
+  const platsArr = [].slice.call(document.querySelectorAll('#m1plats [data-p]')).filter(function(e){return e.style.background && e.style.background !== '';}).map(function(e){return e.dataset.p;});
+  const plats = platsArr.length ? platsArr.join(', ') : 'TikTok, Reels';
+  const styleNames = { faceless:'Faceless + Voice AI', unboxing:'Unboxing Hands', facecam:'Review Wajah', fullbody:'Full Body Styling' };
+  const sty = styleNames[window.m1style] || 'Faceless + Voice AI';
+
+  m1Step(4); showP('m1ld');
+  const t = startLd(['m1ld1','m1ld2','m1ld3','m1ld4']);
+  const imgs = FILES.m1prod ? [FILES.m1prod] : [];
+
+  const prompt = 'Buat JSON untuk affiliate video.\nDATA: Nama:'+name+', Harga:'+price+', Shop:'+shop+', Keunggulan:'+desc+', Gaya:'+sty+', Durasi:'+window.m1dur+', Platform:'+plats+'\n\nJSON PENTING: field di dalam "analysis" WAJIB singkat 2-4 kata saja (kalau tidak ada gambar tulis "Tidak diketahui (tanpa foto)"). TAPI field di dalam "prompts" dan "scripts" WAJIB LENGKAP sesuai jumlah kata yang diminta masing-masing, JANGAN disingkat jadi beberapa kata saja.\n{"analysis":{"warna_dominan":"...","material":"...","kategori":"...","mood_visual":"...","angle_terbaik":"...","elemen_unik":"..."},"prompts":{"hailuo":"WAJIB MINIMAL 60 KATA Bahasa Inggris, prompt sinematik lengkap untuk Hailuo AI - JANGAN kurang dari 60 kata","kling":"WAJIB MINIMAL 60 KATA Bahasa Inggris, commercial drama untuk Kling AI - JANGAN kurang dari 60 kata","pixverse":"WAJIB MINIMAL 30 KATA Bahasa Inggris untuk Pixverse","runway":"WAJIB MINIMAL 40 KATA Bahasa Inggris untuk Runway Gen-4","universal":"WAJIB MINIMAL 40 KATA Bahasa Inggris universal"},"negative_prompt":"WAJIB 15-20 kata Inggris","scripts":{"hook":"hook 3 detik Indonesia natural viral","isi":"narasi 2-3 kalimat Indonesia gaya '+sty+'","cta":"CTA Indonesia untuk '+shop+'","caption":"caption + 5-7 hashtag Indonesia siap posting"},"steps":[{"j":"Upload ke Hailuo AI","d":"hailuoai.com → Image to Video → upload foto → paste prompt → Generate","t":"hailuoai.com — gratis 66 kredit/hari"},{"j":"Crop watermark CapCut","d":"Import → zoom 108% → watermark terpotong otomatis","t":"CapCut — gratis"},{"j":"Voice narasi AI","d":"Copy script → ElevenLabs → suara Indonesia → download MP3","t":"ElevenLabs free tier"},{"j":"Edit & finishing","d":"Gabung video+audio → teks overlay → filter → musik","t":"CapCut — gratis"},{"j":"Export & upload","d":"Export 1080p → upload ke '+plats+' → link '+shop+' di bio","t":"Total: Rp 0"}]}';
+
+  try {
+    let r = await callAI('m1', prompt, imgs);
+    const usedFallback = !r;
+    if (!r) r = fb1(name, price, shop, desc, plats, window.m1style);
+    stopLd(t, ['m1ld1','m1ld2','m1ld3','m1ld4']);
+    window.m1last = { r:r, name:name, price:price, shop:shop, plats:plats, sty:sty };
+    renderM1(r, name, sty, usedFallback);
+  } catch (err) {
+    stopLd(t, ['m1ld1','m1ld2','m1ld3','m1ld4']);
+    m1Step(3); showErr('m1err', err.message);
+  }
+}
+function renderM1(r, name, sty, usedFallback) {
+  document.getElementById('m1rt').textContent = name + ' — Prompt Siap';
+  document.getElementById('m1rm').textContent = sty + ' • ' + (window.m1dur || '15 detik');
+  const warnHtml = usedFallback ? '<div class="tip tip1" style="margin-bottom:14px"><strong>⚠️ AI gagal merespons format yang benar.</strong> Ini hasil template generic (TIDAK menyesuaikan foto/gaya yang dipilih). Coba klik Generate Prompt lagi, atau ganti engine di Step 3.</div>' : '';
+  const a = r.analysis || {};
+  document.getElementById('m1ag').innerHTML = warnHtml + mkAG([['Warna',a.warna_dominan],['Material',a.material],['Kategori',a.kategori],['Mood',a.mood_visual],['Angle',a.angle_terbaik],['Unik',a.elemen_unik]]);
+  const p = r.prompts || {};
+  let ptHtml = mkPC('⚡','Hailuo AI','Free 66/hari',p.hailuo||'—') + mkPC('🎬','Kling AI','Sinematik premium',p.kling||'—') + mkPC('✨','Pixverse','Free 150/bulan',p.pixverse||'—') + mkPC('🎭','Runway Gen-4','Motion realistis',p.runway||'—') + mkPC('🌐','Universal','Semua platform',p.universal||'—');
+  if (r.negative_prompt) ptHtml += '<div style="margin-top:7px;padding:9px 13px;background:var(--sur);border:0.5px solid var(--br);border-radius:var(--rsm);font-size:11px;color:var(--mt)"><span style="font-size:9px;font-weight:700;color:rgba(255,100,100,0.65);text-transform:uppercase;display:block;margin-bottom:3px">❌ Negative Prompt</span>'+r.negative_prompt+'</div>';
+  document.getElementById('m1pt').innerHTML = ptHtml;
+  const sc = r.scripts || {};
+  document.getElementById('m1sc').innerHTML = mkSB('🎣 Hook 3 Detik',sc.hook) + mkSB('📢 Narasi Utama',sc.isi) + mkSB('🛒 CTA Penutup',sc.cta) + mkSB('📱 Caption + Hashtag',sc.caption);
+  document.getElementById('m1st').innerHTML = (r.steps||[]).map(function(s,i){ return mkST(i+1,s.j,s.d,s.t); }).join('');
+  showP('m1p4');
+}
+async function genM1Var() {
+  if (!window.m1last) return;
+  const name = window.m1last.name; const sty = window.m1last.sty;
+  showP('m1ld');
+  const t = startLd(['m1ld1','m1ld2','m1ld3','m1ld4']);
+  const prompt = '10 variasi prompt Hailuo AI untuk "'+name+'" gaya '+sty+'. Pendekatan: Dramatic Reveal, Floating Product, Macro Close-up, Lifestyle Setting, Brand Commercial, Slow Motion Detail, 360 Rotation Showcase, Studio Spotlight, Side-by-Side Comparison, Cinematic Zoom.\nJSON WAJIB TEPAT 10 variasi:{"variasi":[{"nama":"...","icon":"...","prompt":"50-70 kata Inggris sinematik","cocok":"..."}]}';
+  try {
+    const r = await callAI('m1', prompt) || { variasi: [] };
+    stopLd(t, ['m1ld1','m1ld2','m1ld3','m1ld4']);
+    document.getElementById('m1vrm').textContent = name + ' • ' + sty;
+    document.getElementById('m1vro').innerHTML = (r.variasi||[]).map(function(v,i){ return mkPC(v.icon||'✦','Variasi '+(i+1)+': '+v.nama,'Cocok: '+(v.cocok||'—'),v.prompt||'—'); }).join('');
+    showP('m1var');
+  } catch (e) { stopLd(t, ['m1ld1','m1ld2','m1ld3','m1ld4']); showErr('m1err', e.message); showP('m1p4'); }
+}
+function fb1(name, price, shop, desc, plats, styleKey) {
+  const tpl = {
+    faceless: {
+      hailuo: 'Cinematic product showcase, '+name+', slow 360-degree rotation on reflective marble surface, dramatic rim lighting, shallow depth of field, smooth dolly zoom, cool steel color grade, no human visible, AI voiceover narration mood, 4K commercial quality',
+      kling: 'Premium commercial video, '+name+' floating and rotating in dark void, three-point studio lighting, cinematic warm color grade, smooth camera orbit, product is the sole focus, photorealistic',
+      pixverse: 'Product showcase '+name+', clean white background, cinematic rotation, studio lighting, no human element, professional commercial',
+      runway: name+' levitating naturally in studio environment, subtle rotation, realistic lighting, voiceover-ready commercial style',
+      universal: 'Faceless professional product commercial '+name+', cinematic reveal, dramatic lighting, slow rotation, premium brand, voiceover narration aesthetic'
+    },
+    unboxing: {
+      hailuo: 'Close-up unboxing video, hands carefully opening package revealing '+name+', warm natural lighting, shallow depth of field, authentic handheld camera feel, satisfying reveal moment, 4K detail',
+      kling: 'Authentic unboxing experience, hands unwrapping '+name+' from packaging, soft window lighting, slight camera shake for realism, satisfying motion, photorealistic',
+      pixverse: 'Hands unboxing '+name+', clean desk surface, natural lighting, close-up product reveal, authentic commercial style',
+      runway: 'Hands opening box to reveal '+name+', realistic lighting, handheld camera motion, genuine unboxing reaction style',
+      universal: 'Unboxing commercial '+name+', hands-only close-up, authentic reveal, natural lighting, satisfying product showcase'
+    },
+    facecam: {
+      hailuo: 'Chest-up shot, person holding and reviewing '+name+' directly to camera, warm ring-light setup, friendly engaging expression, talking-head commercial style, shallow depth of field, 4K quality',
+      kling: 'Influencer review video, person presenting '+name+' close to camera, soft studio lighting, genuine enthusiastic expression, direct eye contact, cinematic warm tones',
+      pixverse: 'Face-cam product review, person holding '+name+', clean background, natural lighting, engaging presentation style',
+      runway: 'Person reviewing '+name+' to camera, chest-up framing, realistic studio lighting, authentic talking style',
+      universal: 'Talking-head product review '+name+', person presenting directly to camera, warm lighting, engaging commercial style'
+    },
+    fullbody: {
+      hailuo: 'Full body shot, model wearing or using '+name+' walking confidently, dynamic studio lighting, fashion commercial aesthetic, smooth tracking camera, stylish wardrobe, 4K cinematic quality',
+      kling: 'Lifestyle fashion video, full body model styled with '+name+', dramatic runway-style lighting, smooth camera glide, premium fashion brand aesthetic, photorealistic',
+      pixverse: 'Full body styling shot, model wearing '+name+', clean studio background, fashion commercial lighting, confident pose',
+      runway: 'Model showcasing '+name+' full body, natural movement, realistic fashion lighting, lifestyle commercial style',
+      universal: 'Fashion lifestyle commercial '+name+', full body styling shot, dynamic pose, premium brand aesthetic, dramatic lighting'
+    }
+  };
+  const p = tpl[styleKey] || tpl.faceless;
+  return {
+    analysis: { warna_dominan:'Tidak diketahui (template fallback)', material:'Tidak diketahui (template fallback)', kategori:'Produk fisik', mood_visual:'Sesuai gaya terpilih', angle_terbaik:'Sesuai gaya terpilih', elemen_unik:'Tidak diketahui (template fallback)' },
+    prompts: p,
+    negative_prompt: 'blurry, distorted, low quality, shaky camera, cluttered background, watermark, amateur',
+    scripts: { hook: 'Ini dia '+name+' yang lagi viral! 👀', isi: (desc ? desc + '. ' : '') + 'Harganya '+(price||'terjangkau')+' dan kualitasnya jauh di atas ekspektasi!', cta: 'Link '+shop+' ada di bio! Cek sekarang sebelum kehabisan 🛒', caption: 'Review jujur '+name+' ✅\n#affiliate #'+shop.toLowerCase().replace(/\s/g,'')+' #rekomendasiproduk #fyp' },
+    steps: [
+      { j: 'Upload ke Hailuo AI', d: 'hailuoai.com → Image to Video → upload foto → paste prompt → Generate', t: 'hailuoai.com — gratis 66 kredit/hari' },
+      { j: 'Crop watermark CapCut', d: 'Import → zoom 108% → watermark terpotong otomatis', t: 'CapCut — gratis' },
+      { j: 'Voice narasi AI', d: 'Copy script → ElevenLabs → suara Indonesia → download MP3', t: 'ElevenLabs free tier' },
+      { j: 'Edit & finishing', d: 'Gabung video+audio → teks overlay → filter → musik', t: 'CapCut — gratis' },
+      { j: 'Export & upload', d: 'Export 1080p → upload ke '+plats+' → link '+shop+' di bio', t: 'Total: Rp 0' }
+    ]
+  };
+}
+
+// ===== MODUL 2 — PRODUCT SWAP =====
+async function genM2() {
+  hideErr('m2err');
+  if (!FILES.m2bg) { showErr('m2err', 'Upload foto scene terlebih dahulu'); return; }
+  const key = document.getElementById('m2key').value.trim();
+  const name = document.getElementById('m2name').value || 'produk baru';
+  const place = document.getElementById('m2place').value || '';
+  const desc = document.getElementById('m2desc').value || '';
+
+  m2Step(3); showP('m2ld');
+  document.getElementById('m2bar').style.width = '15%'; document.getElementById('m2pct').textContent = '15%';
+
+  const editPrompt = 'Replace the existing product in this image with: '+name+(desc?', visual details: '+desc:'')+(place?', placed '+place:'')+'. Keep the background, lighting and composition the same.';
+
+  try {
+    if (key) {
+      document.getElementById('m2prt').textContent = 'FLUX Kontext mengganti produk...';
+      const r = await falRun('fal-ai/flux-pro/kontext', key, { prompt: editPrompt, image_url: FILES.m2bg.src });
+      document.getElementById('m2bar').style.width = '100%'; document.getElementById('m2pct').textContent = '100%';
+      const imgUrl = (r.images && r.images[0] && r.images[0].url) || r.image && r.image.url;
+      if (!imgUrl) throw new Error('Tidak ada hasil dari FLUX Kontext');
+      setTimeout(function(){
+        document.getElementById('m2outimg').src = imgUrl;
+        document.getElementById('m2dlbtn').href = imgUrl;
+        document.getElementById('m2fbtip').innerHTML = '';
+        setNav('m2',3,3,'a2'); showP('m2p3');
+      }, 400);
+    } else {
+      document.getElementById('m2prt').textContent = 'Generate via Pollinations (fallback gratis)...';
+      const fbPrompt = 'product photo of ' + name + (desc ? ', ' + desc : '') + ', professional commercial photography, studio lighting, clean background';
+      const url = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(fbPrompt) + '?width=1024&height=1024&nologo=true';
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Pollinations gagal, coba lagi');
+      const blob = await res.blob();
+      const objUrl = URL.createObjectURL(blob);
+      document.getElementById('m2bar').style.width = '100%'; document.getElementById('m2pct').textContent = '100%';
+      setTimeout(function(){
+        document.getElementById('m2outimg').src = objUrl;
+        document.getElementById('m2dlbtn').href = objUrl;
+        document.getElementById('m2fbtip').innerHTML = '<div class="tip tip1"><strong>⚠️ Mode fallback:</strong> ini foto baru hasil generate dari teks (Pollinations), bukan hasil edit dari foto scene asli. Untuk hasil edit asli, isi Fal.ai API Key.</div>';
+        setNav('m2',3,3,'a2'); showP('m2p3');
+      }, 400);
+    }
+  } catch (err) {
+    m2Step(2); showErr('m2err', err.message);
+  }
+}
+
+// ===== MODUL 3 — AI AVATAR =====
+window.m3avatar = 'woman1'; window.m3engine = 'did';
+const AVATAR_URLS = {
+  woman1: 'https://create-images-results.d-id.com/DefaultPresenters/Noelle_f/image.png',
+  man1: 'https://create-images-results.d-id.com/DefaultPresenters/Noelle_f/image.png',
+  woman2: 'https://create-images-results.d-id.com/DefaultPresenters/Noelle_f/image.png',
+  man2: 'https://create-images-results.d-id.com/DefaultPresenters/Noelle_f/image.png',
+  influencer: 'https://create-images-results.d-id.com/DefaultPresenters/Noelle_f/image.png'
+};
+async function autoScript() {
+  const name = document.getElementById('m3name').value || 'Produk';
+  const price = document.getElementById('m3price').value || '';
+  const shop = document.getElementById('m3shop').value;
+  const desc = document.getElementById('m3desc').value || '';
+  const priceTxt = price ? ', harganya cuma ' + price : '';
+  const descTxt = desc ? desc + '. ' : '';
+  const pr = price || 'terjangkau';
+  const templates = [
+    'Haii guys! Gue mau review produk yang lagi viral nih. Ini '+name+' dari '+shop+priceTxt+'. '+descTxt+'Kualitasnya beneran bagus banget dan gue rekomendasiin banget buat kalian! Link ada di bio ya, jangan sampai kehabisan!',
+    'Stop scroll dulu! Kalian harus tau produk ini, '+name+' dari '+shop+priceTxt+'. '+descTxt+'Beneran worth it dan gue udah buktiin sendiri! Cek link di bio sekarang sebelum kehabisan stok.',
+    'Oke jadi gini guys, gue baru coba '+name+' dan hasilnya bikin kaget. '+descTxt+'Harganya cuma '+pr+' dari '+shop+', murah banget buat kualitas segini. Buruan cek link di bio!',
+    'Guys, ini serius worth it banget buat dicoba. '+name+' dari '+shop+priceTxt+'. '+descTxt+'Gak nyesel deh kalau beli ini. Klik link affiliate di bio ya!',
+    'Buat kalian yang lagi cari '+name+', merapat sini! Dari '+shop+priceTxt+'. '+descTxt+'Recommended banget dari gue, langsung cek link di bio sebelum kehabisan.',
+    'Jujur ya, awalnya gue skip produk ini, tapi pas dicoba ternyata '+name+' ini bagus banget. '+descTxt+'Harganya '+pr+' di '+shop+'. Cek link bio sekarang!',
+    'Ini dia rahasia kenapa '+name+' laris manis di '+shop+priceTxt+'. '+descTxt+'Kalian harus coba sendiri, klik link di bio buat order!',
+    'Buat kalian yang belum tau, '+name+' ini lagi hits banget. Dari '+shop+priceTxt+'. '+descTxt+'Gue rekomendasiin banget, cek link affiliate di bio ya guys!',
+    'Review jujur tanpa lebay buat '+name+' ini. '+descTxt+'Harganya '+pr+' di '+shop+', worth every penny. Link di bio buat yang mau order!',
+    'Gak nyangka '+name+' bisa secakep dan sebagus ini hasilnya. Dari '+shop+priceTxt+'. '+descTxt+'Buruan cek link bio sebelum kehabisan, guys!'
+  ];
+  document.getElementById('m3script').value = templates[Math.floor(Math.random() * templates.length)];
+  const cc = document.getElementById('m3charcount'); if (cc) cc.textContent = document.getElementById('m3script').value.length + ' karakter (ElevenLabs free tier: 10.000/bulan)';
+}
+async function callElevenLabs(key, voiceId, text) {
+  const res = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + voiceId, { method:'POST', headers:{'Content-Type':'application/json','xi-api-key':key,'Accept':'audio/mpeg'}, body: JSON.stringify({ text:text, model_id:'eleven_multilingual_v2', voice_settings:{stability:0.5, similarity_boost:0.75} }) });
+  if (!res.ok) { const e = await res.json().catch(function(){return{};}); throw new Error((e.detail&&e.detail.message) || 'ElevenLabs error ' + res.status + (res.status===401?': API Key tidak valid':'')); }
+  return await res.blob();
+}
+async function pollDID(id, key) {
+  let tries = 0;
+  while (tries < 60) {
+    await sleep(3000); tries++;
+    const prog = Math.min(25 + (tries/60)*70, 95);
+    document.getElementById('m3bar').style.width = prog + '%'; document.getElementById('m3pct').textContent = 'Rendering... (' + (tries*3) + 's)';
+    const r = await fetch('https://api.d-id.com/talks/' + id, { headers:{'Authorization':'Basic '+key} });
+    if (!r.ok) continue;
+    const s = await r.json();
+    if (s.status === 'done' && s.result_url) return s.result_url;
+    if (s.status === 'error') throw new Error('D-ID error: ' + ((s.error&&s.error.description)||'unknown'));
+  }
+  throw new Error('Timeout — D-ID terlalu lama memproses');
+}
+async function pollHeyGen(id, key) {
+  let tries = 0;
+  while (tries < 60) {
+    await sleep(3000); tries++;
+    const prog = Math.min(55 + (tries/60)*40, 95);
+    document.getElementById('m3bar').style.width = prog + '%'; document.getElementById('m3pct').textContent = 'Rendering... (' + (tries*3) + 's)';
+    const r = await fetch('https://api.heygen.com/v2/videos/' + id, { headers:{'X-Api-Key':key} });
+    if (!r.ok) continue;
+    const s = await r.json();
+    const st = s.data && s.data.status;
+    if (st === 'completed') return s.data.video_url;
+    if (st === 'failed') { const errMsg = (s.data && s.data.error && (s.data.error.message || s.data.error.code)) || JSON.stringify(s.data || s).slice(0,300); throw new Error('HeyGen gagal: ' + errMsg); }
+  }
+  throw new Error('Timeout — HeyGen terlalu lama memproses');
+}
+async function genM3() {
+  hideErr('m3err');
+  const engine = window.m3engine || 'did';
+  const elKey = ((document.getElementById('m3elkey')||{}).value||'').trim();
+  const voiceId = document.getElementById('m3voice').value;
+  const script = document.getElementById('m3script').value.trim();
+  if (!script) { showErr('m3err', 'Tulis script atau klik "Auto Generate Script" terlebih dahulu'); return; }
+  let engineKey;
+  if (engine === 'did') {
+    engineKey = document.getElementById('m3key').value.trim();
+    if (!engineKey) { showErr('m3err', 'Masukkan D-ID API Key terlebih dahulu'); return; }
+  } else {
+    engineKey = document.getElementById('m3hgkey').value.trim();
+    if (!engineKey) { showErr('m3err', 'Masukkan HeyGen API Key terlebih dahulu'); return; }
+    if (!elKey) { showErr('m3err', 'Masukkan ElevenLabs API Key terlebih dahulu (wajib untuk HeyGen)'); return; }
+    if (window.m3avatar !== 'none' || !FILES.m3face) { showErr('m3err', 'HeyGen butuh upload foto wajah sendiri (avatar preset tidak didukung)'); return; }
+  }
+
+  m3Step(4); showP('m3ld');
+  document.getElementById('m3bar').style.width = '8%'; document.getElementById('m3pct').textContent = 'Memproses...';
+
+  try {
+    let audioBlob = null;
+    if (elKey) {
+      document.getElementById('m3prt').textContent = 'Membuat suara dengan ElevenLabs...';
+      try { audioBlob = await callElevenLabs(elKey, voiceId, script); }
+      catch (e) { throw new Error('[ElevenLabs] ' + e.message + (e.message.indexOf('Failed to fetch')!==-1 ? ' — kemungkinan diblokir CORS/browser, coba kosongkan ElevenLabs key' : '')); }
+      document.getElementById('m3bar').style.width = '25%';
+    }
+    let videoUrl;
+
+    if (engine === 'did') {
+      document.getElementById('m3prt').textContent = 'D-ID membuat video avatar...';
+      let sourceUrl;
+      if (window.m3avatar === 'none' && FILES.m3face) {
+        const imgbbKey = (document.getElementById('m3imgbbkey')||{}).value.trim();
+        if (!imgbbKey) throw new Error('Masukkan imgbb API Key untuk upload "Foto Sendiri" (atau pilih avatar preset di Step 1)');
+        document.getElementById('m3prt').textContent = 'Upload foto ke imgbb...';
+        try { sourceUrl = await imgbbUpload(imgbbKey, b64toBlob(FILES.m3face.b64, FILES.m3face.mime)); }
+        catch (e) { throw new Error('[imgbb] ' + e.message + (e.message.indexOf('Failed to fetch')!==-1 ? ' — kemungkinan diblokir CORS/browser' : '')); }
+        document.getElementById('m3bar').style.width = '40%';
+        document.getElementById('m3prt').textContent = 'D-ID membuat video avatar...';
+      }
+      else { sourceUrl = AVATAR_URLS[window.m3avatar] || AVATAR_URLS.woman1; }
+      const body = { script:{type:'text', input:script, provider:{type:'microsoft', voice_id: (document.getElementById('m3didvoice')||{}).value || 'id-ID-GadisNeural'}}, source_url:sourceUrl };
+      let createRes;
+      try { createRes = await fetch('https://api.d-id.com/talks', { method:'POST', headers:{'Content-Type':'application/json','Authorization':'Basic '+engineKey}, body: JSON.stringify(body) }); }
+      catch (e) { throw new Error('[D-ID] ' + e.message + (e.message.indexOf('Failed to fetch')!==-1 ? ' — kemungkinan diblokir CORS/browser' : '')); }
+      if (!createRes.ok) { const rawText = await createRes.text(); let e = {}; try { e = JSON.parse(rawText); } catch(_e2){} throw new Error('[D-ID] ' + (e.description || e.message || 'D-ID error ' + createRes.status) + ' | Detail mentah: ' + rawText.slice(0,300)); }
+      const created = await createRes.json();
+      videoUrl = await pollDID(created.id, engineKey);
+    } else {
+      document.getElementById('m3prt').textContent = 'HeyGen membuat video avatar...';
+      const audUp = await fetch('https://upload.heygen.com/v1/asset', { method:'POST', headers:{'X-Api-Key':engineKey,'Content-Type': audioBlob.type || 'audio/mpeg'}, body: audioBlob });
+      if (!audUp.ok) throw new Error('HeyGen gagal upload audio (' + audUp.status + ')');
+      const audD = await audUp.json();
+      const audioAssetId = audD.data && audD.data.id;
+      const faceBlob = b64toBlob(FILES.m3face.b64, FILES.m3face.mime);
+      const picUp = await fetch('https://upload.heygen.com/v1/talking_photo', { method:'POST', headers:{'X-Api-Key':engineKey,'Content-Type':FILES.m3face.mime}, body: faceBlob });
+      if (!picUp.ok) throw new Error('HeyGen gagal upload foto (' + picUp.status + ')');
+      const picD = await picUp.json();
+      const talkingPhotoId = picD.data && picD.data.talking_photo_id;
+      document.getElementById('m3bar').style.width = '55%';
+      const genRes = await fetch('https://api.heygen.com/v2/video/generate', { method:'POST', headers:{'Content-Type':'application/json','X-Api-Key':engineKey}, body: JSON.stringify({ video_inputs:[{ character:{type:'talking_photo', talking_photo_id:talkingPhotoId, scale:1.0}, voice:{type:'audio', audio_asset_id:audioAssetId}, background:{type:'color', value:'#101014'} }], dimension:{width:720, height:1280} }) });
+      if (!genRes.ok) { const e = await genRes.json().catch(function(){return{};}); throw new Error((e.error&&e.error.message) || e.message || 'HeyGen error ' + genRes.status); }
+      const genD = await genRes.json();
+      const videoId = genD.data && genD.data.video_id;
+      videoUrl = await pollHeyGen(videoId, engineKey);
+    }
+
+    document.getElementById('m3bar').style.width = '100%'; document.getElementById('m3pct').textContent = '100% — Selesai!';
+    setTimeout(function(){
+      document.getElementById('m3vidsrc').src = videoUrl;
+      document.getElementById('m3vid').load();
+      document.getElementById('m3dlbtn').href = videoUrl;
+      document.getElementById('m3rt').textContent = 'Video Avatar Siap! 🎉';
+      document.getElementById('m3rm').textContent = (engine==='did'?'D-ID (suara built-in)':'HeyGen') + ' · Video .mp4';
+      const exWrap = document.getElementById('m3extra');
+      if (audioBlob && engine === 'did') {
+        const audUrl = URL.createObjectURL(audioBlob);
+        exWrap.innerHTML = '<a href="'+audUrl+'" download="narasi-elevenlabs.mp3" class="dl-btn" style="background:var(--p);margin-top:8px">⬇ Download Audio ElevenLabs (opsional, sync manual)</a>';
+      } else { exWrap.innerHTML = ''; }
+      setNav('m3',4,4,'a3'); showP('m3p4');
+    }, 400);
+  } catch (err) {
+    m3Step(3); showErr('m3err', err.message);
+  }
+}
+
+// ===== MODUL 4 — FACE SWAP (RapidAPI, 100% Gratis) =====
+async function genM4() {
+  hideErr('m4err');
+  const key = document.getElementById('m4key').value.trim();
+  if (!key) { showErr('m4err', 'Masukkan RapidAPI Key terlebih dahulu'); return; }
+  if (!FILES.m4src) { showErr('m4err', 'Upload foto sumber terlebih dahulu'); return; }
+  if (!FILES.m4tgt) { showErr('m4err', 'Upload foto wajah target terlebih dahulu'); return; }
+
+  m4Step(3); showP('m4ld');
+  let pct = 0;
+  const prog = setInterval(function(){ pct = Math.min(pct + 4, 85); document.getElementById('m4bar').style.width = pct + '%'; document.getElementById('m4pct').textContent = pct + '%'; }, 400);
+
+  try {
+    const fd = new FormData();
+    fd.append('source_image', b64toBlob(FILES.m4tgt.b64, FILES.m4tgt.mime), 'source.jpg');
+    fd.append('target_image', b64toBlob(FILES.m4src.b64, FILES.m4src.mime), 'target.jpg');
+    const res = await fetch('https://deepfake-face-swap-ai.p.rapidapi.com/swap-face', { method:'POST', headers:{'x-rapidapi-key':key,'x-rapidapi-host':'deepfake-face-swap-ai.p.rapidapi.com'}, body: fd });
+    if (!res.ok) { const e = await res.json().catch(function(){return{};}); throw new Error(e.message || e.error || 'RapidAPI error ' + res.status + ((res.status===401||res.status===403)?': API Key tidak valid / belum subscribe ke API ini':res.status===429?': Kuota 100/bulan habis':'')); }
+    const r = await res.json();
+    clearInterval(prog);
+    document.getElementById('m4bar').style.width = '100%'; document.getElementById('m4pct').textContent = '100%';
+    const imageUrl = r.image_url;
+    if (!imageUrl) throw new Error('Tidak ada output dari API');
+    setTimeout(function(){
+      document.getElementById('m4outimg').src = imageUrl;
+      document.getElementById('m4dlbtn').href = imageUrl;
+      document.getElementById('m4rt').textContent = 'Hasil Face Swap 🎉';
+      setNav('m4',3,3,'a4'); showP('m4p3');
+    }, 400);
+  } catch (err) {
+    clearInterval(prog);
+    m4Step(2); showErr('m4err', err.message);
+  }
+}
+
+// ===== MODUL 5 — GENERATE FOTO (Pollinations / FLUX Dev) =====
+window.m5ar = 'square_hd'; window.m5engine = 'pollinations';
+async function genM5() {
+  hideErr('m5err');
+  const prompt = document.getElementById('m5prompt').value.trim();
+  if (!prompt) { showErr('m5err', 'Tulis deskripsi gambar terlebih dahulu'); return; }
+  setNav('m5',1,2,'a5'); showP('m5ld');
+  document.getElementById('m5lt').textContent = (window.m5engine==='fal' ? 'FLUX Dev' : 'Pollinations') + ' sedang membuat gambar...';
+  try {
+    let imgUrl;
+    if (window.m5engine === 'fal') {
+      const key = document.getElementById('m5key').value.trim();
+      if (!key) throw new Error('Masukkan Fal.ai API Key terlebih dahulu');
+      const r = await falRun('fal-ai/flux/dev', key, { prompt: prompt, image_size: window.m5ar || 'square_hd', num_images: 1 });
+      imgUrl = (r.images && r.images[0] && r.images[0].url);
+      if (!imgUrl) throw new Error('Tidak ada hasil dari FLUX Dev');
+    } else {
+      const sizeMap = { square_hd:[1024,1024], landscape_16_9:[1280,720], portrait_16_9:[720,1280], portrait_4_3:[1024,1280] };
+      const wh = sizeMap[window.m5ar] || [1024,1024];
+      const res = await fetch('https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) + '?width=' + wh[0] + '&height=' + wh[1] + '&nologo=true');
+      if (!res.ok) throw new Error('Pollinations gagal, coba lagi');
+      const blob = await res.blob();
+      imgUrl = URL.createObjectURL(blob);
+    }
+    document.getElementById('m5outimg').src = imgUrl;
+    document.getElementById('m5dlbtn').href = imgUrl;
+    document.getElementById('m5rm').textContent = (window.m5engine==='fal' ? 'FLUX.1 Dev (Fal.ai)' : 'Pollinations') + ' · Foto';
+    setNav('m5',2,2,'a5'); showP('m5p2');
+  } catch (err) {
+    setNav('m5',1,2,'a5'); showP('m5p1'); showErr('m5err', err.message);
+  }
+}
+
+// ===== MODUL 6 — GENERATE VIDEO (AI sendiri, Mode Manual, 100% Gratis) =====
+window.m6mode = 'text'; window.m6dur = '5 detik';
+const M6_SITES = [
+  { name:'Hailuo AI', url:'https://hailuoai.com', free:'~66 kredit gratis/hari', icon:'⚡' },
+  { name:'Kling AI', url:'https://klingai.com', free:'Free trial credits saat daftar', icon:'🎞' },
+  { name:'PixVerse', url:'https://pixverse.ai', free:'~150 kredit gratis/bulan', icon:'✨' },
+  { name:'Pika', url:'https://pika.art', free:'Free tier kredit harian', icon:'🌟' },
+  { name:'Luma Dream Machine', url:'https://lumalabs.ai/dream-machine', free:'~80 kredit gratis/hari (720p, watermark)', icon:'🌙' }
+];
+function fb6(desc) {
+  return { variasi: [
+    { nama:'Cinematic Standar', prompt:'Cinematic shot, ' + desc + ', smooth camera motion, professional studio lighting, shallow depth of field, high detail, 4K quality, color graded' },
+    { nama:'Dynamic Reveal', prompt:'Dynamic reveal shot, ' + desc + ', dramatic lighting, slow motion camera movement, high production value, commercial quality, 4K' },
+    { nama:'Natural Lifestyle', prompt:'Natural lifestyle shot, ' + desc + ', soft ambient lighting, handheld camera feel, authentic mood, high detail, 4K quality' },
+    { nama:'Slow Motion Detail', prompt:'Slow motion close-up, ' + desc + ', macro detail focus, soft bokeh background, premium commercial lighting, 4K ultra detail' },
+    { nama:'360 Rotation', prompt:'360-degree rotation shot, ' + desc + ', smooth orbital camera movement, studio lighting, reflective surface, 4K commercial quality' },
+    { nama:'Studio Spotlight', prompt:'Studio spotlight shot, ' + desc + ', dramatic single-light setup, dark background, high contrast, premium product feel, 4K' },
+    { nama:'Top-Down View', prompt:'Top-down overhead shot, ' + desc + ', flat lay composition, soft even lighting, clean minimal background, 4K detail' },
+    { nama:'Golden Hour Mood', prompt:'Golden hour lighting shot, ' + desc + ', warm tones, soft natural light, cinematic atmosphere, 4K quality' },
+    { nama:'Fast Paced Cut', prompt:'Fast-paced dynamic shot, ' + desc + ', energetic camera movement, vibrant color grade, trendy commercial style, 4K' },
+    { nama:'Minimalist Clean', prompt:'Minimalist clean shot, ' + desc + ', simple white background, soft shadow, modern aesthetic, high detail 4K quality' }
+  ]};
+}
+async function genM6() {
+  hideErr('m6err');
+  const desc = document.getElementById('m6prompt').value.trim();
+  if (!desc) { showErr('m6err', 'Tulis deskripsi / motion prompt terlebih dahulu'); return; }
+  if (window.m6mode === 'image' && !FILES.m6img) { showErr('m6err', 'Upload foto produk terlebih dahulu'); return; }
+
+  setNav('m6',2,2,'a6'); showP('m6ld');
+  const prompt = 'Buat JSON variasi prompt video AI dari deskripsi ini.\nDeskripsi: '+desc+'\nDurasi target: '+(window.m6dur||'5 detik')+'\nMode: '+(window.m6mode==='image'?'Image to Video (ada foto referensi produk)':'Text to Video')+'\n\nJSON PENTING: WAJIB TEPAT 10 variasi gaya berbeda. Setiap value di "prompt" WAJIB 40-60 KATA Bahasa Inggris sinematik lengkap, JANGAN disingkat.\n{"variasi":[{"nama":"gaya 1","prompt":"WAJIB 40-60 KATA Bahasa Inggris sinematik"},{"nama":"gaya 2","prompt":"WAJIB 40-60 KATA, beda dari gaya 1"},{"nama":"gaya 3","prompt":"WAJIB 40-60 KATA, beda dari sebelumnya"},{"nama":"gaya 4","prompt":"WAJIB 40-60 KATA, beda dari sebelumnya"},{"nama":"gaya 5","prompt":"WAJIB 40-60 KATA, beda dari sebelumnya"},{"nama":"gaya 6","prompt":"WAJIB 40-60 KATA, beda dari sebelumnya"},{"nama":"gaya 7","prompt":"WAJIB 40-60 KATA, beda dari sebelumnya"},{"nama":"gaya 8","prompt":"WAJIB 40-60 KATA, beda dari sebelumnya"},{"nama":"gaya 9","prompt":"WAJIB 40-60 KATA, beda dari sebelumnya"},{"nama":"gaya 10","prompt":"WAJIB 40-60 KATA, beda dari sebelumnya"}]}';
+  const imgs = (window.m6mode === 'image' && FILES.m6img) ? [FILES.m6img] : [];
+
+  try {
+    let r = await callAI('m6', prompt, imgs);
+    const usedFallback = !r;
+    if (!r) r = fb6(desc);
+    const variasi = (r.variasi && r.variasi.length) ? r.variasi : fb6(desc).variasi;
+    const warnHtml = usedFallback ? '<div class="tip tip1" style="margin-bottom:14px"><strong>⚠️ AI gagal merespons format yang benar.</strong> Ini hasil template generic (kualitas lebih rendah, deskripsi asli kamu ditempel langsung ke template Inggris). Coba klik Generate lagi, atau ganti engine.</div>' : '';
+    document.getElementById('m6promptcard').innerHTML = warnHtml + variasi.map(function(v,i){ return mkPC('🎬','Variasi '+(i+1)+': '+(v.nama||'Sinematik'),'Copy & paste', v.prompt||'—'); }).join('');
+    document.getElementById('m6sites').innerHTML = M6_SITES.map(function(s){
+      return '<div class="pcard"><div class="pcard-hd"><div class="pplat">'+s.icon+' '+s.name+'<span class="pbadge">'+s.free+'</span></div><a href="'+s.url+'" target="_blank" class="cpbtn" style="text-decoration:none">↗ Buka</a></div>' +
+        (window.m6mode==='image' ? '<div class="pbody" style="font-size:10px;color:var(--mt)">Mode foto: upload foto produk kamu di situs ini, lalu paste salah satu prompt di atas.</div>' : '') +
+        '</div>';
+    }).join('');
+    document.getElementById('m6rm').textContent = (window.m6mode==='image'?'Image to Video':'Text to Video') + ' • ' + (window.m6dur||'5 detik');
+    setNav('m6',2,2,'a6'); showP('m6p2');
+  } catch (err) {
+    setNav('m6',1,2,'a6'); showP('m6p1');
+    showErr('m6err', err.message);
+  }
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('#m1plats [data-p]').forEach(function(el) { el.style.borderColor='var(--r)'; el.style.background='var(--rg)'; });
+  document.querySelectorAll('#m1plats [data-p]').forEach(function(el) { el.onclick = function(){ togPC(el); }; });
+  const firstDur = document.querySelector('#m1durs [data-d]');
+  if (firstDur) { firstDur.style.borderColor='var(--r)'; firstDur.style.background='var(--rg)'; window.m1dur = firstDur.dataset.d; }
+  const firstAgent = document.querySelector('#m1agents [data-ag]');
+  if (firstAgent) { firstAgent.style.borderColor='var(--g)'; firstAgent.style.background='var(--bg_g)'; firstAgent.querySelector('.pn').style.color='var(--g)'; window.m1agent = firstAgent.dataset.ag; }
+  const firstAr = document.querySelector('#m5ar [data-ar]');
+  if (firstAr) { firstAr.style.borderColor='var(--r)'; firstAr.style.background='var(--rg)'; window.m5ar = firstAr.dataset.ar; }
+  const firstM6Dur = document.querySelector('#m6dur [data-d]');
+  if (firstM6Dur) { firstM6Dur.style.borderColor='var(--r)'; firstM6Dur.style.background='var(--rg)'; window.m6dur = firstM6Dur.dataset.d; }
+});
+</script>
+</body>
+</html>
