@@ -2,7 +2,7 @@
 
 > Suite otomasi konten AI untuk affiliate marketer & content creator — 6 modul AI, dibangun 100% di atas API tier gratis (multi-provider, no vendor lock-in).
 
-🔗 **Live Demo:** _(isi setelah deploy ke Netlify)_
+🔗 **Live Demo:** [affiliatemotion-pro.netlify.app](https://affiliatemotion-pro.netlify.app/)
 👤 **Author:** [Daffa Novendra Aditama](https://linkedin.com/in/daffanovendraaditama)
 
 ---
@@ -73,20 +73,15 @@ Hosting      : Netlify / GitHub Pages (static, no build step)
 
 ---
 
-## 📦 Deploy
+## 📦 Deployment
 
-**Netlify (drag & drop):**
-1. Buka [app.netlify.com/drop](https://app.netlify.com/drop)
-2. Drag file `index.html` ke browser
+Static site, zero build step, zero server dependency — bisa dideploy di static host manapun.
 
-**Netlify (via GitHub, disarankan — auto-deploy tiap push):**
-1. Push repo ini ke GitHub
-2. Di Netlify: **New site from Git** → pilih repo ini
-3. Build command: _(kosongkan)_ — Publish directory: `/`
-
-**GitHub Pages:**
-1. Settings → Pages → Source: branch `main`, folder `/`
-2. Akses di `https://<username>.github.io/<repo-name>/`
+| Platform | Konfigurasi |
+|---|---|
+| **Netlify** | Import from Git → Build command: _(empty)_ → Publish directory: `/` |
+| **GitHub Pages** | Settings → Pages → Source: `main` branch, root |
+| **Lokal** | Buka `index.html` langsung di browser |
 
 ---
 
