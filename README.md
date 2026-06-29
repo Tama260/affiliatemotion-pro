@@ -2,7 +2,7 @@
 
 > Suite otomasi konten AI untuk affiliate marketer & content creator — 6 modul AI, dibangun 100% di atas API tier gratis (multi-provider, no vendor lock-in).
 
-🔗 **Live Demo:** [affiliatemotion-pro.netlify.app](https://affiliatemotion-pro.netlify.app/)
+🔗 **Live Demo:** [affiliatemotion-pro.netlify.app](https://affiliate-motion-pro.netlify.app/)
 👤 **Author:** [Daffa Novendra Aditama](https://linkedin.com/in/daffanovendraaditama)
 
 ---
